@@ -4,7 +4,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /* Force Tailwind to include these custom classes (used dynamically in components) */
-@source inline("word-shine word-shine-gold word-float heading-shine logo-shine logo-shine-sweep");
+@source inline("word-shine word-shine-gold word-shine-darkyellow word-float heading-shine logo-shine logo-shine-sweep");
 
 @theme inline {
   --color-background: var(--background);
@@ -277,6 +277,28 @@
     filter: drop-shadow(0 2px 14px rgba(255, 226, 122, 0.5));
     will-change: background-position, transform;
   }
+  /* Per-word dark yellow shine — used for "Crystal Farm House" (one line).
+     A deep, warm dark yellow with a subtle lighter shimmer sweeping through. */
+  .word-shine-darkyellow {
+    background-image: linear-gradient(
+      110deg,
+      #b8860b 0%,
+      #b8860b 35%,
+      #ffd54a 48%,
+      #fff0a8 52%,
+      #ffd54a 56%,
+      #b8860b 70%,
+      #b8860b 100%
+    );
+    background-size: 250% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: word-shine 2.5s linear infinite;
+    filter: drop-shadow(0 2px 12px rgba(184, 134, 11, 0.55));
+    will-change: background-position, transform;
+  }
   /* Continuous gentle float — words bob up and down calmly.
      Composes the shine + float into a single animation shorthand so both run
      together. The inline style sets --float-delay / --float-duration per word
@@ -346,3 +368,4 @@
 .leaf-divider::after {
   background: linear-gradient(to left, transparent, #97bc62);
 }
+

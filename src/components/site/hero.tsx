@@ -58,9 +58,9 @@ export function Hero() {
     return () => clearInterval(t);
   }, [index, go]);
 
-  // Heading — two centered lines, all white shine (no yellow).
-  // Line 1: "Escape to Nature,"
-  // Line 2: "Discover Crystal Farm House"
+  // Heading — two centered lines.
+  // Line 1: "Escape to Nature," (white shine)
+  // Line 2: "Discover Crystal Farm House" — "Crystal Farm House" in dark yellow
   const line1Words = [
     { text: "Escape" },
     { text: "to" },
@@ -68,9 +68,9 @@ export function Hero() {
   ];
   const line2Words = [
     { text: "Discover" },
-    { text: "Crystal" },
-    { text: "Farm" },
-    { text: "House" },
+    { text: "Crystal", highlight: true },
+    { text: "Farm", highlight: true },
+    { text: "House", highlight: true },
   ];
 
   return (
@@ -254,8 +254,9 @@ export function Hero() {
    - Entrance: each word slides UP to "replace" the empty space, with a blur-to-sharp
      transition (staggered). Like words slotting into place one by one.
    - Continuous: after settling, every word gently floats up and down on its own
-     staggered loop — a fast, breathing motion. All words use white shine. */
-type HeadingWord = { text: string };
+     staggered loop — a fast, breathing motion.
+   - Highlighted words ("Crystal Farm House") use a dark yellow shine. */
+type HeadingWord = { text: string; highlight?: boolean };
 
 function FloodLine({
   words,
@@ -272,6 +273,7 @@ function FloodLine({
         // Fast floating: shorter duration + smaller delay steps.
         const floatDelay = (wi * 0.18).toFixed(2);
         const floatDuration = (1.6 + (wi % 3) * 0.3).toFixed(2);
+        const shineClass = word.highlight ? "word-shine-darkyellow" : "word-shine";
         return (
           <span
             key={`${word.text}-${wi}`}
@@ -285,7 +287,7 @@ function FloodLine({
                 duration: 0.7,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="word-shine inline-block word-float"
+              className={`${shineClass} inline-block word-float`}
               style={{
                 animationDelay: `0s, ${floatDelay}s`,
                 animationDuration: `2.5s, ${floatDuration}s`,
