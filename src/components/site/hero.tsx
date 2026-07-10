@@ -1,0 +1,281 @@
+"use client";
+
+import { useEffect, useState, useCallback } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ChevronLeft, ChevronRight, MessageCircle, ArrowRight, MapPin } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+const SLIDES = [
+  {
+    src: "/images/slide-aerial.jpg",
+    title: "Aerial View",
+    caption: "Sprawling green acres of private farmland",
+  },
+  {
+    src: "/images/slide-night-pool.jpg",
+    title: "Night Pool",
+    caption: "Poolside evenings under starlit skies",
+  },
+  {
+    src: "/images/slide-aerial2.jpg",
+    title: "Garden Estate",
+    caption: "Manicured gardens as far as the eye can see",
+  },
+  {
+    src: "/images/slide-bedroom.jpg",
+    title: "Cozy Bedrooms",
+    caption: "Restful rooms that open to nature",
+  },
+  {
+    src: "/images/slide-foosball.jpg",
+    title: "Game Lounge",
+    caption: "Indoor games for unforgettable nights in",
+  },
+  {
+    src: "/images/property-aerial.jpg",
+    title: "The Property",
+    caption: "Your private escape, end to end",
+  },
+];
+
+const WHATSAPP_URL =
+  "https://wa.me/919999999999?text=Hello%20Crystal%20Farm%20House%2C%20I%27d%20like%20to%20enquire%20about%20availability";
+
+export function Hero() {
+  const [index, setIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
+
+  const go = useCallback((next: number, dir = 1) => {
+    setDirection(dir);
+    setIndex((next + SLIDES.length) % SLIDES.length);
+  }, []);
+
+  const next = useCallback(() => go(index + 1, 1), [go, index]);
+  const prev = useCallback(() => go(index - 1, -1), [go, index]);
+
+  useEffect(() => {
+    const t = setInterval(() => go(index + 1, 1), 6000);
+    return () => clearInterval(t);
+  }, [index, go]);
+
+  // Heading words for flood effect — staggered reveal
+  const line1 = ["Escape", "to"];
+  const line2 = ["Nature,"];
+  const line3 = ["Discover"];
+  const line4 = ["Crystal", "Farm", "House"];
+
+  return (
+    <section
+      id="home"
+      className="relative h-[100svh] min-h-[640px] w-full overflow-hidden bg-[#1a3d1a]"
+    >
+      {/* Slider */}
+      <div className="absolute inset-0">
+        <AnimatePresence custom={direction} mode="sync">
+          <motion.div
+            key={index}
+            custom={direction}
+            initial={{ opacity: 0, scale: 1.05 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 1.02 }}
+            transition={{
+              opacity: { duration: 1.4, ease: "easeInOut" },
+              scale: { duration: 6, ease: "easeOut" },
+            }}
+            className="absolute inset-0"
+          >
+            { }
+            <img
+              src={SLIDES[index].src}
+              alt={SLIDES[index].title}
+              className="h-full w-full object-cover"
+            />
+          </motion.div>
+        </AnimatePresence>
+
+        {/* Layered overlays for legibility */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/25 to-black/70" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#1a3d1a]/55 via-transparent to-transparent" />
+        <div className="absolute inset-0 mix-blend-overlay opacity-30 bg-[radial-gradient(circle_at_30%_40%,rgba(151,188,98,0.6),transparent_60%)]" />
+      </div>
+
+      {/* Content */}
+      <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-center px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl">
+          {/* Eyebrow */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2, duration: 0.7 }}
+            className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#97bc62]/40 bg-white/10 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.25em] text-[#e8efcf] backdrop-blur-sm"
+          >
+            <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#97bc62] animate-pulse" />
+            Private Farmhouse Retreat
+          </motion.div>
+
+          {/* Flood heading */}
+          <h1 className="font-serif text-[2.6rem] leading-[1.05] sm:text-6xl lg:text-7xl xl:text-[5.5rem] font-bold text-white">
+            <FloodLine words={line1} delay={0.35} />
+            <FloodLine words={line2} delay={0.7} className="text-[#cfe2a3]" />
+            <FloodLine words={line3} delay={1.05} />
+            <FloodLine
+              words={line4}
+              delay={1.4}
+              className="bg-gradient-to-r from-[#cfe2a3] to-[#97bc62] bg-clip-text text-transparent"
+            />
+          </h1>
+
+          {/* Subtext */}
+          <motion.p
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 2.2, duration: 0.9 }}
+            className="mt-7 max-w-xl text-base sm:text-lg text-white/85 leading-relaxed"
+          >
+            Your private sanctuary of lush gardens, sparkling pools, and unforgettable
+            moments. Perfect for family getaways, celebrations, and serene retreats.
+          </motion.p>
+
+          {/* CTAs */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 2.55, duration: 0.9 }}
+            className="mt-9 flex flex-wrap items-center gap-4"
+          >
+            <a
+              href="#packages"
+              className="group inline-flex items-center gap-2 rounded-full bg-[#faf6ec] px-7 py-3.5 text-sm font-semibold text-[#2c5f2d] shadow-xl shadow-black/20 transition-all duration-300 hover:bg-white hover:gap-3 hover:-translate-y-0.5"
+            >
+              View Packages
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </a>
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-2 rounded-full bg-[#25D366] px-7 py-3.5 text-sm font-semibold text-white shadow-xl shadow-[#25D366]/30 transition-all duration-300 hover:bg-[#1ebe5d] hover:-translate-y-0.5"
+            >
+              <MessageCircle className="h-4 w-4" />
+              Book via WhatsApp
+            </a>
+          </motion.div>
+
+          {/* Location pill */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 3, duration: 0.8 }}
+            className="mt-10 flex items-center gap-2 text-xs text-white/70"
+          >
+            <MapPin className="h-4 w-4 text-[#97bc62]" />
+            Nestled among rolling green acres — far from the city, close to nature
+          </motion.div>
+        </div>
+      </div>
+
+      {/* Slider controls — bottom right */}
+      <div className="absolute bottom-8 right-4 sm:right-6 lg:right-10 z-20 flex items-center gap-3">
+        <button
+          onClick={prev}
+          aria-label="Previous slide"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white backdrop-blur-md transition hover:bg-white/25"
+        >
+          <ChevronLeft className="h-5 w-5" />
+        </button>
+        <button
+          onClick={next}
+          aria-label="Next slide"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white backdrop-blur-md transition hover:bg-white/25"
+        >
+          <ChevronRight className="h-5 w-5" />
+        </button>
+      </div>
+
+      {/* Slide dots + caption — bottom left */}
+      <div className="absolute bottom-8 left-4 sm:left-6 lg:left-10 z-20 flex flex-col gap-3">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={index}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.5 }}
+            className="hidden sm:block max-w-[18rem] rounded-xl border border-white/15 bg-black/30 px-4 py-2.5 backdrop-blur-md"
+          >
+            <p className="text-xs uppercase tracking-widest text-[#97bc62] font-semibold">
+              {SLIDES[index].title}
+            </p>
+            <p className="text-sm text-white/85">{SLIDES[index].caption}</p>
+          </motion.div>
+        </AnimatePresence>
+        <div className="flex items-center gap-2">
+          {SLIDES.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => go(i, i > index ? 1 : -1)}
+              aria-label={`Go to slide ${i + 1}`}
+              className={cn(
+                "h-1.5 rounded-full transition-all duration-500",
+                i === index
+                  ? "w-8 bg-[#97bc62]"
+                  : "w-2.5 bg-white/40 hover:bg-white/70"
+              )}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* Scroll cue */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 3.4, duration: 1 }}
+        className="absolute bottom-6 left-1/2 z-20 hidden -translate-x-1/2 lg:block"
+      >
+        <div className="flex flex-col items-center gap-2 text-white/60">
+          <span className="text-[10px] uppercase tracking-[0.3em]">Scroll</span>
+          <div className="h-9 w-5 rounded-full border border-white/40 p-1">
+            <motion.span
+              animate={{ y: [0, 12, 0] }}
+              transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+              className="block h-1.5 w-1.5 rounded-full bg-[#97bc62]"
+            />
+          </div>
+        </div>
+      </motion.div>
+    </section>
+  );
+}
+
+/* Flood word animation: each word rises with a liquid green flood fill, staggered */
+function FloodLine({
+  words,
+  delay = 0,
+  className,
+}: {
+  words: string[];
+  delay?: number;
+  className?: string;
+}) {
+  return (
+    <span className="block">
+      {words.map((word, wi) => (
+        <span key={`${word}-${wi}`} className="inline-block overflow-hidden align-bottom mr-[0.25em]">
+          <motion.span
+            initial={{ y: "110%" }}
+            animate={{ y: 0 }}
+            transition={{
+              delay: delay + wi * 0.12,
+              duration: 0.9,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className={cn("inline-block", className)}
+          >
+            {word}
+          </motion.span>
+        </span>
+      ))}
+    </span>
+  );
+}

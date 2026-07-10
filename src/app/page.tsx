@@ -1,0 +1,25 @@
+import { SiteHeader } from "@/components/site/site-header";
+import { Hero } from "@/components/site/hero";
+import { About } from "@/components/site/about";
+import { Amenities } from "@/components/site/amenities";
+import { Gallery } from "@/components/site/gallery";
+import { Packages } from "@/components/site/packages";
+import { Contact } from "@/components/site/contact";
+import { SiteFooter } from "@/components/site/site-footer";
+
+export default function Home() {
+  return (
+    <div className="min-h-screen flex flex-col bg-[#faf6ec]">
+      <SiteHeader />
+      <main className="flex-1">
+        <Hero />
+        <About />
+        <Amenities />
+        <Gallery />
+        <Packages />
+        <Contact />
+      </main>
+      <SiteFooter />
+    </div>
+  );
+}
