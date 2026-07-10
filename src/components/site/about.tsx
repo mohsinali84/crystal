@@ -29,7 +29,7 @@ export function About() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-            className="relative flex justify-center lg:justify-start"
+            className="relative flex justify-start"
           >
             <div className="relative aspect-square w-full max-w-[460px] overflow-hidden rounded-none shadow-2xl ring-1 ring-[#e0d6bc]">
               { }
@@ -62,6 +62,7 @@ export function About() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:pl-4"
           >
             <span className="leaf-divider text-xs uppercase tracking-[0.3em] font-semibold mb-4 inline-flex text-[#2c5f2d]">
               About Us
