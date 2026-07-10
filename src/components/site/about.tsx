@@ -56,19 +56,19 @@ export function About() {
             </motion.div>
           </motion.div>
 
-          {/* Text content — fills the RIGHT column. Right-aligned so it sits
-              flush in the right corner, mirroring the picture in the left corner.
-              Both columns are equal width (50/50). */}
+          {/* Text content — fills the RIGHT column, sitting alongside the picture.
+              Left-aligned (natural reading), vertically centered with the picture
+              so both columns sit together at the same level. Equal 50/50 width. */}
           <motion.div
             initial={{ opacity: 0, x: 80 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-col justify-center text-right"
+            className="flex flex-col justify-center text-left"
           >
-            <span className="inline-flex items-center justify-end gap-3 text-xs uppercase tracking-[0.3em] font-semibold mb-4 text-[#2c5f2d]">
-              About Us
+            <span className="inline-flex items-center gap-3 text-xs uppercase tracking-[0.3em] font-semibold mb-4 text-[#2c5f2d]">
               <span className="h-px w-8 bg-[#97bc62]" />
+              About Us
             </span>
 
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#1a3d1a] leading-tight mt-3">
