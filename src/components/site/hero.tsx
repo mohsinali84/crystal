@@ -58,11 +58,15 @@ export function Hero() {
     return () => clearInterval(t);
   }, [index, go]);
 
-  // Heading words — single line, all white shine (no yellow).
-  const headingWords = [
+  // Heading — two centered lines, all white shine (no yellow).
+  // Line 1: "Escape to Nature,"
+  // Line 2: "Discover Crystal Farm House"
+  const line1Words = [
     { text: "Escape" },
     { text: "to" },
     { text: "Nature," },
+  ];
+  const line2Words = [
     { text: "Discover" },
     { text: "Crystal" },
     { text: "Farm" },
@@ -117,10 +121,11 @@ export function Hero() {
           Private Farmhouse Retreat
         </motion.div>
 
-        {/* Heading — single line, BIG, each word slides in (replacement) and floats.
-            "Crystal Farm House" gets a special white + yellow color. */}
-        <h1 className="font-serif text-[1.4rem] leading-[1.3] sm:text-3xl md:text-[2.6rem] lg:text-[3.4rem] xl:text-[4rem] font-bold tracking-tight whitespace-nowrap">
-          <FloodLine words={headingWords} delay={0.35} />
+        {/* Heading — two centered lines, each word slides in (replacement) and floats.
+            Line 1: "Escape to Nature," · Line 2: "Discover Crystal Farm House" */}
+        <h1 className="font-serif text-[1.6rem] leading-[1.15] sm:text-4xl md:text-6xl lg:text-7xl xl:text-[5rem] font-bold tracking-tight">
+          <FloodLine words={line1Words} delay={0.35} />
+          <FloodLine words={line2Words} delay={0.8} />
         </h1>
 
         {/* Subtext */}
