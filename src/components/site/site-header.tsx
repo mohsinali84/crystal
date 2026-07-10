@@ -68,10 +68,16 @@ export function SiteHeader() {
               <span className="logo-shine-sweep" aria-hidden="true" />
             </div>
             <div className="hidden sm:flex flex-col leading-none">
-              <span className="font-serif text-lg font-bold text-[#1a3d1a] tracking-wide">
+              <span className={cn(
+                "font-serif text-lg font-bold tracking-wide transition-colors duration-500",
+                scrolled ? "text-[#1a3d1a]" : "text-white drop-shadow-md"
+              )}>
                 Crystal
               </span>
-              <span className="font-serif text-lg font-bold text-[#2c5f2d] tracking-wide -mt-0.5">
+              <span className={cn(
+                "font-serif text-lg font-bold tracking-wide -mt-0.5 transition-colors duration-500",
+                scrolled ? "text-[#2c5f2d]" : "text-[#ffe27a] drop-shadow-md"
+              )}>
                 Farm House
               </span>
             </div>
@@ -84,16 +90,21 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "relative px-4 py-2 text-sm font-medium tracking-wide transition-colors duration-300",
-                  active === item.href.slice(1)
-                    ? "text-[#2c5f2d]"
-                    : "text-[#3a4226] hover:text-[#2c5f2d]"
+                  "relative px-4 py-2 text-sm font-semibold tracking-wide transition-colors duration-300",
+                  scrolled
+                    ? active === item.href.slice(1)
+                      ? "text-[#2c5f2d]"
+                      : "text-[#3a4226] hover:text-[#2c5f2d]"
+                    : active === item.href.slice(1)
+                      ? "text-[#ffe27a] drop-shadow-md"
+                      : "text-white hover:text-[#ffe27a] drop-shadow-md"
                 )}
               >
                 {item.label}
                 <span
                   className={cn(
-                    "absolute left-1/2 -bottom-0.5 h-0.5 -translate-x-1/2 bg-[#97bc62] transition-all duration-300",
+                    "absolute left-1/2 -bottom-0.5 h-0.5 -translate-x-1/2 transition-all duration-300",
+                    scrolled ? "bg-[#2c5f2d]" : "bg-[#ffe27a]",
                     active === item.href.slice(1) ? "w-2/3" : "w-0"
                   )}
                 />

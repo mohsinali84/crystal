@@ -58,8 +58,17 @@ export function Hero() {
     return () => clearInterval(t);
   }, [index, go]);
 
-  // Heading words — single line, staggered flood reveal
-  const headingWords = ["Escape", "to", "Nature,", "Discover", "Crystal", "Farm", "House"];
+  // Heading words — single line. The last 3 ("Crystal Farm House") get a
+  // special white + yellow color treatment.
+  const headingWords = [
+    { text: "Escape", highlight: false },
+    { text: "to", highlight: false },
+    { text: "Nature,", highlight: false },
+    { text: "Discover", highlight: false },
+    { text: "Crystal", highlight: true },
+    { text: "Farm", highlight: true },
+    { text: "House", highlight: true },
+  ];
 
   return (
     <section
@@ -109,8 +118,9 @@ export function Hero() {
           Private Farmhouse Retreat
         </motion.div>
 
-        {/* Heading — single line, each word flies in wing-style with white shine */}
-        <h1 className="font-serif text-[1.6rem] leading-[1.3] sm:text-3xl md:text-4xl lg:text-5xl xl:text-[3.75rem] font-bold tracking-tight lg:whitespace-nowrap">
+        {/* Heading — single line, BIG, each word flies in wing-style with white shine.
+            "Crystal Farm House" gets a special white + yellow color. */}
+        <h1 className="font-serif text-[1.6rem] leading-[1.25] sm:text-4xl md:text-6xl lg:text-7xl xl:text-[5.5rem] font-bold tracking-tight whitespace-nowrap">
           <FloodLine words={headingWords} delay={0.35} />
         </h1>
 
@@ -237,12 +247,15 @@ export function Hero() {
 }
 
 /* Wing word animation: each word flies in from alternating sides like wings
-   opening, with a slight rotation, and carries its own continuous white shine. */
+   opening, with a slight rotation, and carries its own continuous white shine.
+   Highlighted words ("Crystal Farm House") get a white + yellow shine. */
+type HeadingWord = { text: string; highlight?: boolean };
+
 function FloodLine({
   words,
   delay = 0,
 }: {
-  words: string[];
+  words: HeadingWord[];
   delay?: number;
   className?: string;
 }) {
@@ -252,10 +265,11 @@ function FloodLine({
         // Alternate direction: even words fly from left, odd words from right
         // — like two wings opening outward then settling to center.
         const fromLeft = wi % 2 === 0;
+        const shineClass = word.highlight ? "word-shine-gold" : "word-shine";
         return (
           <span
-            key={`${word}-${wi}`}
-            className="inline-block overflow-visible align-bottom mr-[0.25em] relative"
+            key={`${word.text}-${wi}`}
+            className="inline-block overflow-visible align-bottom mr-[0.28em] relative"
           >
             <motion.span
               initial={{
@@ -275,9 +289,9 @@ function FloodLine({
                 duration: 1.1,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="word-shine inline-block"
+              className={`${shineClass} inline-block`}
             >
-              {word}
+              {word.text}
             </motion.span>
           </span>
         );
