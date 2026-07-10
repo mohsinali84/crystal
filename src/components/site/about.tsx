@@ -21,46 +21,13 @@ export function About() {
       <div className="pointer-events-none absolute -bottom-24 -right-24 h-72 w-72 rounded-full bg-[#f5b800]/10 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Equal 50/50 split — picture fills LEFT column, text fills RIGHT column. */}
+        {/* Equal 50/50 split — TEXT on LEFT, PICTURE on RIGHT. */}
         <div className="grid grid-cols-1 items-stretch gap-12 lg:grid-cols-2 lg:gap-16">
-          {/* Image — slide-aerial.jpg, SQUARE BOX, fills the LEFT column.
-              Translates in from the left on scroll. */}
+          {/* Text content — LEFT column. Left-aligned (natural reading),
+              vertically centered with the picture so both columns sit
+              together at the same level. Equal 50/50 width. */}
           <motion.div
             initial={{ opacity: 0, x: -80 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-            className="relative flex justify-start items-center"
-          >
-            <div className="relative aspect-square w-full max-w-[480px] overflow-hidden rounded-none shadow-2xl ring-1 ring-[#e0d6bc]">
-              { }
-              <img
-                src="/images/slide-aerial.jpg"
-                alt="Aerial view of Crystal Farm House estate"
-                className="h-full w-full object-cover transition-transform duration-[1.2s] hover:scale-105"
-              />
-              {/* Subtle gradient overlay for depth */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#1a3d1a]/45 via-transparent to-transparent" />
-            </div>
-
-            {/* Floating "Est. 2018" badge — translates in from above */}
-            <motion.div
-              initial={{ opacity: 0, y: -40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ delay: 0.7, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute top-0 right-0 lg:right-auto lg:-right-3 rounded-none bg-[#2c5f2d] px-4 py-2.5 text-center shadow-2xl"
-            >
-              <p className="font-serif text-lg font-bold text-[#faf6ec] leading-none">Est. 2018</p>
-              <p className="text-[9px] uppercase tracking-widest text-[#cfe2a3] mt-1">Family-run</p>
-            </motion.div>
-          </motion.div>
-
-          {/* Text content — fills the RIGHT column, sitting alongside the picture.
-              Left-aligned (natural reading), vertically centered with the picture
-              so both columns sit together at the same level. Equal 50/50 width. */}
-          <motion.div
-            initial={{ opacity: 0, x: 80 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
@@ -111,6 +78,39 @@ export function About() {
                 );
               })}
             </div>
+          </motion.div>
+
+          {/* Image — slide-aerial.jpg, SQUARE BOX, fills the RIGHT column.
+              Translates in from the right on scroll. */}
+          <motion.div
+            initial={{ opacity: 0, x: 80 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+            className="relative flex justify-end items-center"
+          >
+            <div className="relative aspect-square w-full max-w-[480px] overflow-hidden rounded-none shadow-2xl ring-1 ring-[#e0d6bc]">
+              { }
+              <img
+                src="/images/slide-aerial.jpg"
+                alt="Aerial view of Crystal Farm House estate"
+                className="h-full w-full object-cover transition-transform duration-[1.2s] hover:scale-105"
+              />
+              {/* Subtle gradient overlay for depth */}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#1a3d1a]/45 via-transparent to-transparent" />
+            </div>
+
+            {/* Floating "Est. 2018" badge — translates in from above */}
+            <motion.div
+              initial={{ opacity: 0, y: -40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ delay: 0.7, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute top-0 left-0 lg:left-auto lg:-left-3 rounded-none bg-[#2c5f2d] px-4 py-2.5 text-center shadow-2xl"
+            >
+              <p className="font-serif text-lg font-bold text-[#faf6ec] leading-none">Est. 2018</p>
+              <p className="text-[9px] uppercase tracking-widest text-[#cfe2a3] mt-1">Family-run</p>
+            </motion.div>
           </motion.div>
         </div>
       </div>
