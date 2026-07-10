@@ -70,24 +70,6 @@ export function About() {
               About Us
             </span>
 
-            <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#1a3d1a] leading-tight mt-2">
-              Welcome to{" "}
-              <span className="text-[#f5b800]">Crystal Farm</span>
-            </h2>
-
-            <p className="mt-3 font-serif text-base sm:text-lg font-semibold text-[#2c5f2d] leading-snug">
-              Experience Luxury, Comfort &amp; Complete Privacy.
-            </p>
-
-            <p className="mt-4 text-[#3a4226] leading-relaxed text-sm sm:text-base">
-              Escape the ordinary and experience the perfect blend of luxury,
-              comfort, and privacy. Crystal Farm offers a premium farmhouse with a
-              private swimming pool, modern amenities, spacious green lawns, and a
-              peaceful atmosphere — ideal for family gatherings, birthdays,
-              staycations, and special events. Create unforgettable memories in a
-              place designed for relaxation and celebration.
-            </p>
-
             {/* Stats */}
             <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {STATS.map((s, i) => {
