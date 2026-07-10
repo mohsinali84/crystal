@@ -277,18 +277,18 @@
     filter: drop-shadow(0 2px 14px rgba(255, 226, 122, 0.5));
     will-change: background-position, transform;
   }
-  /* Per-word dark yellow shine — used for "Crystal Farm House" (one line).
-     A deep, warm dark yellow with a subtle lighter shimmer sweeping through. */
+  /* Per-word golden yellow shine — used for "Crystal Farm House" (one line).
+     A bright golden yellow with a lighter cream shimmer sweeping through. */
   .word-shine-darkyellow {
     background-image: linear-gradient(
       110deg,
-      #b8860b 0%,
-      #b8860b 35%,
-      #ffd54a 48%,
-      #fff0a8 52%,
-      #ffd54a 56%,
-      #b8860b 70%,
-      #b8860b 100%
+      #f5b800 0%,
+      #f5b800 30%,
+      #ffe066 45%,
+      #fff4b8 50%,
+      #ffe066 55%,
+      #f5b800 70%,
+      #f5b800 100%
     );
     background-size: 250% auto;
     background-clip: text;
@@ -296,7 +296,7 @@
     -webkit-text-fill-color: transparent;
     color: transparent;
     animation: word-shine 2.5s linear infinite;
-    filter: drop-shadow(0 2px 12px rgba(184, 134, 11, 0.55));
+    filter: drop-shadow(0 2px 14px rgba(245, 184, 0, 0.55));
     will-change: background-position, transform;
   }
   /* Per-word orange shine — used for "Crystal Farm House".
