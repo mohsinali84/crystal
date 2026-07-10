@@ -283,8 +283,8 @@
      for a staggered, organic bobbing motion. */
   .word-float {
     animation:
-      word-shine 3s linear infinite,
-      word-float var(--float-duration, 3.5s) ease-in-out var(--float-delay, 0s) infinite;
+      word-shine 2.5s linear infinite,
+      word-float var(--float-duration, 2s) ease-in-out var(--float-delay, 0s) infinite;
     will-change: background-position, transform;
   }
 }
@@ -321,7 +321,7 @@
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-10px);
+    transform: translateY(-8px);
   }
   100% {
     transform: translateY(0);

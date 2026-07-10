@@ -58,16 +58,15 @@ export function Hero() {
     return () => clearInterval(t);
   }, [index, go]);
 
-  // Heading words — single line. The last 3 ("Crystal Farm House") get a
-  // special white + yellow color treatment.
+  // Heading words — single line, all white shine (no yellow).
   const headingWords = [
-    { text: "Escape", highlight: false },
-    { text: "to", highlight: false },
-    { text: "Nature,", highlight: false },
-    { text: "Discover", highlight: false },
-    { text: "Crystal", highlight: true },
-    { text: "Farm", highlight: true },
-    { text: "House", highlight: true },
+    { text: "Escape" },
+    { text: "to" },
+    { text: "Nature," },
+    { text: "Discover" },
+    { text: "Crystal" },
+    { text: "Farm" },
+    { text: "House" },
   ];
 
   return (
@@ -250,8 +249,8 @@ export function Hero() {
    - Entrance: each word slides UP to "replace" the empty space, with a blur-to-sharp
      transition (staggered). Like words slotting into place one by one.
    - Continuous: after settling, every word gently floats up and down on its own
-     staggered loop — a calm, breathing motion. */
-type HeadingWord = { text: string; highlight?: boolean };
+     staggered loop — a fast, breathing motion. All words use white shine. */
+type HeadingWord = { text: string };
 
 function FloodLine({
   words,
@@ -264,10 +263,10 @@ function FloodLine({
   return (
     <span className="block">
       {words.map((word, wi) => {
-        const shineClass = word.highlight ? "word-shine-gold" : "word-shine";
         // Stagger the continuous float so words don't bob in sync.
-        const floatDelay = (wi * 0.45).toFixed(2);
-        const floatDuration = (3.2 + (wi % 3) * 0.6).toFixed(2);
+        // Fast floating: shorter duration + smaller delay steps.
+        const floatDelay = (wi * 0.18).toFixed(2);
+        const floatDuration = (1.6 + (wi % 3) * 0.3).toFixed(2);
         return (
           <span
             key={`${word.text}-${wi}`}
@@ -277,14 +276,14 @@ function FloodLine({
               initial={{ y: "100%", opacity: 0, filter: "blur(8px)" }}
               animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
               transition={{
-                delay: delay + wi * 0.13,
-                duration: 0.9,
+                delay: delay + wi * 0.1,
+                duration: 0.7,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className={`${shineClass} inline-block word-float`}
+              className="word-shine inline-block word-float"
               style={{
                 animationDelay: `0s, ${floatDelay}s`,
-                animationDuration: `3s, ${floatDuration}s`,
+                animationDuration: `2.5s, ${floatDuration}s`,
               } as CSSProperties}
             >
               {word.text}
