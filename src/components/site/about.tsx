@@ -55,17 +55,19 @@ export function About() {
             </motion.div>
           </motion.div>
 
-          {/* Text content — RIGHT position. Translates in from the right.
-              Symmetric with the image column (equal 50/50 width). */}
+          {/* Text content — RIGHT corner position. Translates in from the right.
+              Text is right-aligned so it sits flush in the right corner,
+              mirroring the picture which sits flush in the left corner. */}
           <motion.div
             initial={{ opacity: 0, x: 80 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:pl-4"
+            className="text-right"
           >
-            <span className="leaf-divider text-xs uppercase tracking-[0.3em] font-semibold mb-4 inline-flex text-[#2c5f2d]">
+            <span className="inline-flex items-center gap-3 text-xs uppercase tracking-[0.3em] font-semibold mb-4 text-[#2c5f2d]">
               About Us
+              <span className="h-px w-8 bg-[#97bc62]" />
             </span>
 
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#1a3d1a] leading-tight mt-3">
