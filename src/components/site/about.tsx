@@ -21,17 +21,18 @@ export function About() {
       <div className="pointer-events-none absolute -bottom-24 -right-24 h-72 w-72 rounded-full bg-[#f5b800]/10 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          {/* Image — slide-aerial.jpg, SQUARE BOX, LEFT position.
-              Translates in from the left on scroll. Symmetric with the text column. */}
+        {/* Equal 50/50 split — picture fills LEFT column, text fills RIGHT column. */}
+        <div className="grid grid-cols-1 items-stretch gap-12 lg:grid-cols-2 lg:gap-16">
+          {/* Image — slide-aerial.jpg, SQUARE BOX, fills the LEFT column.
+              Translates in from the left on scroll. */}
           <motion.div
             initial={{ opacity: 0, x: -80 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-            className="relative flex justify-start"
+            className="relative flex justify-start items-center"
           >
-            <div className="relative aspect-square w-full max-w-[460px] overflow-hidden rounded-none shadow-2xl ring-1 ring-[#e0d6bc]">
+            <div className="relative aspect-square w-full max-w-[480px] overflow-hidden rounded-none shadow-2xl ring-1 ring-[#e0d6bc]">
               { }
               <img
                 src="/images/slide-aerial.jpg"
@@ -55,17 +56,17 @@ export function About() {
             </motion.div>
           </motion.div>
 
-          {/* Text content — RIGHT corner position. Translates in from the right.
-              Text is right-aligned so it sits flush in the right corner,
-              mirroring the picture which sits flush in the left corner. */}
+          {/* Text content — fills the RIGHT column. Right-aligned so it sits
+              flush in the right corner, mirroring the picture in the left corner.
+              Both columns are equal width (50/50). */}
           <motion.div
             initial={{ opacity: 0, x: 80 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-            className="text-right"
+            className="flex flex-col justify-center text-right"
           >
-            <span className="inline-flex items-center gap-3 text-xs uppercase tracking-[0.3em] font-semibold mb-4 text-[#2c5f2d]">
+            <span className="inline-flex items-center justify-end gap-3 text-xs uppercase tracking-[0.3em] font-semibold mb-4 text-[#2c5f2d]">
               About Us
               <span className="h-px w-8 bg-[#97bc62]" />
             </span>
