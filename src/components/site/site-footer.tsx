@@ -19,13 +19,13 @@ export function SiteFooter() {
           {/* Brand */}
           <div>
             <div className="flex items-center gap-3">
-              <div className="relative h-12 w-12 overflow-hidden rounded-full ring-2 ring-[#97bc62]/40 bg-[#faf6ec]">
-                { }
+              <div className="logo-shine relative h-12 w-12 overflow-hidden rounded-xl ring-2 ring-[#97bc62]/50 bg-[#faf6ec]">
                 <img
                   src="/images/logo.png"
                   alt="Crystal Farm House logo"
                   className="h-full w-full object-cover"
                 />
+                <span className="logo-shine-sweep" aria-hidden="true" />
               </div>
               <div className="flex flex-col leading-none">
                 <span className="font-serif text-base font-bold text-[#faf6ec]">Crystal</span>

@@ -58,11 +58,8 @@ export function Hero() {
     return () => clearInterval(t);
   }, [index, go]);
 
-  // Heading words for flood effect — staggered reveal
-  const line1 = ["Escape", "to"];
-  const line2 = ["Nature,"];
-  const line3 = ["Discover"];
-  const line4 = ["Crystal", "Farm", "House"];
+  // Heading words — single line, staggered flood reveal
+  const headingWords = ["Escape", "to", "Nature,", "Discover", "Crystal", "Farm", "House"];
 
   return (
     <section
@@ -93,85 +90,76 @@ export function Hero() {
           </motion.div>
         </AnimatePresence>
 
-        {/* Layered overlays for legibility */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/25 to-black/70" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#1a3d1a]/55 via-transparent to-transparent" />
-        <div className="absolute inset-0 mix-blend-overlay opacity-30 bg-[radial-gradient(circle_at_30%_40%,rgba(151,188,98,0.6),transparent_60%)]" />
+        {/* Layered overlays for legibility (centered layout — symmetric vignette) */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/30 to-black/75" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.25),transparent_70%)]" />
+        <div className="absolute inset-0 mix-blend-overlay opacity-25 bg-[radial-gradient(circle_at_50%_40%,rgba(151,188,98,0.6),transparent_65%)]" />
       </div>
 
-      {/* Content */}
-      <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-center px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl">
-          {/* Eyebrow */}
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: 0.7 }}
-            className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#97bc62]/40 bg-white/10 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.25em] text-[#e8efcf] backdrop-blur-sm"
-          >
-            <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#97bc62] animate-pulse" />
-            Private Farmhouse Retreat
-          </motion.div>
+      {/* Content — centered */}
+      <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col items-center justify-center px-4 sm:px-6 lg:px-8 text-center">
+        {/* Eyebrow */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2, duration: 0.7 }}
+          className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#ffe27a]/40 bg-white/10 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.25em] text-[#fff3b0] backdrop-blur-sm"
+        >
+          <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#ffe27a] animate-pulse" />
+          Private Farmhouse Retreat
+        </motion.div>
 
-          {/* Flood heading */}
-          <h1 className="font-serif text-[2.6rem] leading-[1.05] sm:text-6xl lg:text-7xl xl:text-[5.5rem] font-bold text-white">
-            <FloodLine words={line1} delay={0.35} />
-            <FloodLine words={line2} delay={0.7} className="text-[#cfe2a3]" />
-            <FloodLine words={line3} delay={1.05} />
-            <FloodLine
-              words={line4}
-              delay={1.4}
-              className="bg-gradient-to-r from-[#cfe2a3] to-[#97bc62] bg-clip-text text-transparent"
-            />
-          </h1>
+        {/* Heading — single line, white + yellow shine */}
+        <h1 className="font-serif text-[1.6rem] leading-[1.2] sm:text-3xl md:text-4xl lg:text-5xl xl:text-[3.75rem] font-bold tracking-tight lg:whitespace-nowrap">
+          <FloodLine words={headingWords} delay={0.35} className="heading-shine" />
+        </h1>
 
-          {/* Subtext */}
-          <motion.p
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 2.2, duration: 0.9 }}
-            className="mt-7 max-w-xl text-base sm:text-lg text-white/85 leading-relaxed"
-          >
-            Your private sanctuary of lush gardens, sparkling pools, and unforgettable
-            moments. Perfect for family getaways, celebrations, and serene retreats.
-          </motion.p>
+        {/* Subtext */}
+        <motion.p
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.8, duration: 0.9 }}
+          className="mt-7 max-w-2xl text-base sm:text-lg text-white/85 leading-relaxed"
+        >
+          Your private sanctuary of lush gardens, sparkling pools, and unforgettable
+          moments. Perfect for family getaways, celebrations, and serene retreats.
+        </motion.p>
 
-          {/* CTAs */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 2.55, duration: 0.9 }}
-            className="mt-9 flex flex-wrap items-center gap-4"
+        {/* CTAs — centered */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 2.15, duration: 0.9 }}
+          className="mt-9 flex flex-wrap items-center justify-center gap-4"
+        >
+          <a
+            href="#packages"
+            className="group inline-flex items-center gap-2 rounded-full bg-[#faf6ec] px-7 py-3.5 text-sm font-semibold text-[#2c5f2d] shadow-xl shadow-black/20 transition-all duration-300 hover:bg-white hover:gap-3 hover:-translate-y-0.5"
           >
-            <a
-              href="#packages"
-              className="group inline-flex items-center gap-2 rounded-full bg-[#faf6ec] px-7 py-3.5 text-sm font-semibold text-[#2c5f2d] shadow-xl shadow-black/20 transition-all duration-300 hover:bg-white hover:gap-3 hover:-translate-y-0.5"
-            >
-              View Packages
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </a>
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-full bg-[#25D366] px-7 py-3.5 text-sm font-semibold text-white shadow-xl shadow-[#25D366]/30 transition-all duration-300 hover:bg-[#1ebe5d] hover:-translate-y-0.5"
-            >
-              <MessageCircle className="h-4 w-4" />
-              Book via WhatsApp
-            </a>
-          </motion.div>
+            View Packages
+            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+          </a>
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-2 rounded-full bg-[#25D366] px-7 py-3.5 text-sm font-semibold text-white shadow-xl shadow-[#25D366]/30 transition-all duration-300 hover:bg-[#1ebe5d] hover:-translate-y-0.5"
+          >
+            <MessageCircle className="h-4 w-4" />
+            Book via WhatsApp
+          </a>
+        </motion.div>
 
-          {/* Location pill */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 3, duration: 0.8 }}
-            className="mt-10 flex items-center gap-2 text-xs text-white/70"
-          >
-            <MapPin className="h-4 w-4 text-[#97bc62]" />
-            Nestled among rolling green acres — far from the city, close to nature
-          </motion.div>
-        </div>
+        {/* Location pill — centered */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 2.6, duration: 0.8 }}
+          className="mt-10 flex items-center justify-center gap-2 text-xs text-white/70"
+        >
+          <MapPin className="h-4 w-4 text-[#ffe27a]" />
+          Nestled among rolling green acres — far from the city, close to nature
+        </motion.div>
       </div>
 
       {/* Slider controls — bottom right */}
