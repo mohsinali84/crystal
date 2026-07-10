@@ -31,8 +31,7 @@ export function About() {
             transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
             className="relative lg:col-span-5"
           >
-            <div className="relative overflow-hidden rounded-3xl shadow-2xl ring-1 ring-[#e0d6bc]">
-              { }
+            <div className="relative overflow-hidden rounded-none shadow-2xl ring-1 ring-[#e0d6bc]">
               <img
                 src="/images/slide-aerial.jpg"
                 alt="Aerial view of Crystal Farm House estate"
@@ -48,7 +47,7 @@ export function About() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ delay: 0.7, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute -top-5 -right-3 sm:-right-5 rounded-2xl bg-[#2c5f2d] px-5 py-3 text-center shadow-2xl"
+              className="absolute -top-5 -right-3 sm:-right-5 rounded-none bg-[#2c5f2d] px-5 py-3 text-center shadow-2xl"
             >
               <p className="font-serif text-xl font-bold text-[#faf6ec]">Est. 2018</p>
               <p className="text-[10px] uppercase tracking-widest text-[#cfe2a3]">Family-run</p>
