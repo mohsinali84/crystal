@@ -3,6 +3,9 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Force Tailwind to include these custom classes (used dynamically in components) */
+@source inline("word-shine heading-shine logo-shine logo-shine-sweep");
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -234,6 +237,25 @@
     animation: heading-shine 4s linear infinite;
     filter: drop-shadow(0 2px 14px rgba(255, 226, 122, 0.35));
   }
+  /* Per-word white shine — each word carries its own moving white highlight */
+  .word-shine {
+    background-image: linear-gradient(
+      110deg,
+      #ffffff 0%,
+      #ffffff 40%,
+      #fff8d6 48%,
+      #ffffff 56%,
+      #ffffff 100%
+    );
+    background-size: 250% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: word-shine 3s linear infinite;
+    filter: drop-shadow(0 2px 10px rgba(255, 255, 255, 0.25));
+    will-change: background-position, transform;
+  }
 }
 
 @keyframes logo-shine-sweep {
@@ -246,6 +268,15 @@
 }
 
 @keyframes heading-shine {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
+
+@keyframes word-shine {
   0% {
     background-position: 200% center;
   }

@@ -109,9 +109,9 @@ export function Hero() {
           Private Farmhouse Retreat
         </motion.div>
 
-        {/* Heading — single line, white + yellow shine */}
-        <h1 className="font-serif text-[1.6rem] leading-[1.2] sm:text-3xl md:text-4xl lg:text-5xl xl:text-[3.75rem] font-bold tracking-tight lg:whitespace-nowrap">
-          <FloodLine words={headingWords} delay={0.35} className="heading-shine" />
+        {/* Heading — single line, each word flies in wing-style with white shine */}
+        <h1 className="font-serif text-[1.6rem] leading-[1.3] sm:text-3xl md:text-4xl lg:text-5xl xl:text-[3.75rem] font-bold tracking-tight lg:whitespace-nowrap">
+          <FloodLine words={headingWords} delay={0.35} />
         </h1>
 
         {/* Subtext */}
@@ -236,11 +236,11 @@ export function Hero() {
   );
 }
 
-/* Flood word animation: each word rises with a liquid green flood fill, staggered */
+/* Wing word animation: each word flies in from alternating sides like wings
+   opening, with a slight rotation, and carries its own continuous white shine. */
 function FloodLine({
   words,
   delay = 0,
-  className,
 }: {
   words: string[];
   delay?: number;
@@ -248,22 +248,40 @@ function FloodLine({
 }) {
   return (
     <span className="block">
-      {words.map((word, wi) => (
-        <span key={`${word}-${wi}`} className="inline-block overflow-hidden align-bottom mr-[0.25em]">
-          <motion.span
-            initial={{ y: "110%" }}
-            animate={{ y: 0 }}
-            transition={{
-              delay: delay + wi * 0.12,
-              duration: 0.9,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className={cn("inline-block", className)}
+      {words.map((word, wi) => {
+        // Alternate direction: even words fly from left, odd words from right
+        // — like two wings opening outward then settling to center.
+        const fromLeft = wi % 2 === 0;
+        return (
+          <span
+            key={`${word}-${wi}`}
+            className="inline-block overflow-visible align-bottom mr-[0.25em] relative"
           >
-            {word}
-          </motion.span>
-        </span>
-      ))}
+            <motion.span
+              initial={{
+                x: fromLeft ? -120 : 120,
+                y: 40,
+                rotate: fromLeft ? -25 : 25,
+                opacity: 0,
+              }}
+              animate={{
+                x: 0,
+                y: 0,
+                rotate: 0,
+                opacity: 1,
+              }}
+              transition={{
+                delay: delay + wi * 0.14,
+                duration: 1.1,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className="word-shine inline-block"
+            >
+              {word}
+            </motion.span>
+          </span>
+        );
+      })}
     </span>
   );
 }
