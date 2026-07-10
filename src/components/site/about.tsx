@@ -21,17 +21,17 @@ export function About() {
       <div className="pointer-events-none absolute -bottom-24 -right-24 h-72 w-72 rounded-full bg-[#f5b800]/10 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
-          {/* Image — slide-aerial.jpg, SQUARE BOX, LEFT corner.
-              Translates in from the left on scroll. */}
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          {/* Image — slide-aerial.jpg, SQUARE BOX, LEFT position.
+              Translates in from the left on scroll. Symmetric with the text column. */}
           <motion.div
             initial={{ opacity: 0, x: -80 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-            className="relative lg:col-span-5 flex justify-center lg:justify-start"
+            className="relative flex justify-center lg:justify-start"
           >
-            <div className="relative aspect-square w-full max-w-[380px] overflow-hidden rounded-none shadow-2xl ring-1 ring-[#e0d6bc]">
+            <div className="relative aspect-square w-full max-w-[460px] overflow-hidden rounded-none shadow-2xl ring-1 ring-[#e0d6bc]">
               { }
               <img
                 src="/images/slide-aerial.jpg"
@@ -55,13 +55,13 @@ export function About() {
             </motion.div>
           </motion.div>
 
-          {/* Text content — RIGHT side. Translates in from the right. */}
+          {/* Text content — RIGHT position. Translates in from the right.
+              Symmetric with the image column (equal 50/50 width). */}
           <motion.div
             initial={{ opacity: 0, x: 80 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-7"
           >
             <span className="leaf-divider text-xs uppercase tracking-[0.3em] font-semibold mb-4 inline-flex text-[#2c5f2d]">
               About Us
