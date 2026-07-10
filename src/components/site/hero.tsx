@@ -273,7 +273,7 @@ function FloodLine({
         // Fast floating: shorter duration + smaller delay steps.
         const floatDelay = (wi * 0.18).toFixed(2);
         const floatDuration = (1.6 + (wi % 3) * 0.3).toFixed(2);
-        const shineClass = word.highlight ? "word-shine-orange" : "word-shine";
+        const shineClass = word.highlight ? "word-shine-darkyellow" : "word-shine";
         return (
           <span
             key={`${word.text}-${wi}`}
