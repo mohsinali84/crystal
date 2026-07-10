@@ -22,20 +22,21 @@ export function About() {
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
-          {/* Image — slide-aerial.jpg, MEDIUM size, LEFT side.
+          {/* Image — slide-aerial.jpg, SQUARE BOX, LEFT corner.
               Translates in from the left on scroll. */}
           <motion.div
             initial={{ opacity: 0, x: -80 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-            className="relative lg:col-span-5"
+            className="relative lg:col-span-5 flex justify-center lg:justify-start"
           >
-            <div className="relative overflow-hidden rounded-none shadow-2xl ring-1 ring-[#e0d6bc]">
+            <div className="relative aspect-square w-full max-w-[380px] overflow-hidden rounded-none shadow-2xl ring-1 ring-[#e0d6bc]">
+              { }
               <img
                 src="/images/slide-aerial.jpg"
                 alt="Aerial view of Crystal Farm House estate"
-                className="h-[300px] w-full object-cover sm:h-[360px] transition-transform duration-[1.2s] hover:scale-105"
+                className="h-full w-full object-cover transition-transform duration-[1.2s] hover:scale-105"
               />
               {/* Subtle gradient overlay for depth */}
               <div className="absolute inset-0 bg-gradient-to-t from-[#1a3d1a]/45 via-transparent to-transparent" />
@@ -47,10 +48,10 @@ export function About() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ delay: 0.7, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute -top-5 -right-3 sm:-right-5 rounded-none bg-[#2c5f2d] px-5 py-3 text-center shadow-2xl"
+              className="absolute top-0 right-0 lg:right-auto lg:-right-3 rounded-none bg-[#2c5f2d] px-4 py-2.5 text-center shadow-2xl"
             >
-              <p className="font-serif text-xl font-bold text-[#faf6ec]">Est. 2018</p>
-              <p className="text-[10px] uppercase tracking-widest text-[#cfe2a3]">Family-run</p>
+              <p className="font-serif text-lg font-bold text-[#faf6ec] leading-none">Est. 2018</p>
+              <p className="text-[9px] uppercase tracking-widest text-[#cfe2a3] mt-1">Family-run</p>
             </motion.div>
           </motion.div>
 
