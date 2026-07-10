@@ -4,7 +4,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /* Force Tailwind to include these custom classes (used dynamically in components) */
-@source inline("word-shine word-shine-gold heading-shine logo-shine logo-shine-sweep");
+@source inline("word-shine word-shine-gold word-float heading-shine logo-shine logo-shine-sweep");
 
 @theme inline {
   --color-background: var(--background);
@@ -277,6 +277,16 @@
     filter: drop-shadow(0 2px 14px rgba(255, 226, 122, 0.5));
     will-change: background-position, transform;
   }
+  /* Continuous gentle float — words bob up and down calmly.
+     Composes the shine + float into a single animation shorthand so both run
+     together. The inline style sets --float-delay / --float-duration per word
+     for a staggered, organic bobbing motion. */
+  .word-float {
+    animation:
+      word-shine 3s linear infinite,
+      word-float var(--float-duration, 3.5s) ease-in-out var(--float-delay, 0s) infinite;
+    will-change: background-position, transform;
+  }
 }
 
 @keyframes logo-shine-sweep {
@@ -303,6 +313,18 @@
   }
   100% {
     background-position: -200% center;
+  }
+}
+
+@keyframes word-float {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0);
   }
 }
 

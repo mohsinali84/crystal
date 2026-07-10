@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, type CSSProperties } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, MessageCircle, ArrowRight, MapPin } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -118,9 +118,9 @@ export function Hero() {
           Private Farmhouse Retreat
         </motion.div>
 
-        {/* Heading — single line, BIG, each word flies in wing-style with white shine.
+        {/* Heading — single line, BIG, each word slides in (replacement) and floats.
             "Crystal Farm House" gets a special white + yellow color. */}
-        <h1 className="font-serif text-[1.6rem] leading-[1.25] sm:text-4xl md:text-6xl lg:text-7xl xl:text-[5.5rem] font-bold tracking-tight whitespace-nowrap">
+        <h1 className="font-serif text-[1.4rem] leading-[1.3] sm:text-3xl md:text-[2.6rem] lg:text-[3.4rem] xl:text-[4rem] font-bold tracking-tight whitespace-nowrap">
           <FloodLine words={headingWords} delay={0.35} />
         </h1>
 
@@ -246,9 +246,11 @@ export function Hero() {
   );
 }
 
-/* Wing word animation: each word flies in from alternating sides like wings
-   opening, with a slight rotation, and carries its own continuous white shine.
-   Highlighted words ("Crystal Farm House") get a white + yellow shine. */
+/* Replacement + float animation:
+   - Entrance: each word slides UP to "replace" the empty space, with a blur-to-sharp
+     transition (staggered). Like words slotting into place one by one.
+   - Continuous: after settling, every word gently floats up and down on its own
+     staggered loop — a calm, breathing motion. */
 type HeadingWord = { text: string; highlight?: boolean };
 
 function FloodLine({
@@ -262,34 +264,28 @@ function FloodLine({
   return (
     <span className="block">
       {words.map((word, wi) => {
-        // Alternate direction: even words fly from left, odd words from right
-        // — like two wings opening outward then settling to center.
-        const fromLeft = wi % 2 === 0;
         const shineClass = word.highlight ? "word-shine-gold" : "word-shine";
+        // Stagger the continuous float so words don't bob in sync.
+        const floatDelay = (wi * 0.45).toFixed(2);
+        const floatDuration = (3.2 + (wi % 3) * 0.6).toFixed(2);
         return (
           <span
             key={`${word.text}-${wi}`}
             className="inline-block overflow-visible align-bottom mr-[0.28em] relative"
           >
             <motion.span
-              initial={{
-                x: fromLeft ? -120 : 120,
-                y: 40,
-                rotate: fromLeft ? -25 : 25,
-                opacity: 0,
-              }}
-              animate={{
-                x: 0,
-                y: 0,
-                rotate: 0,
-                opacity: 1,
-              }}
+              initial={{ y: "100%", opacity: 0, filter: "blur(8px)" }}
+              animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
               transition={{
-                delay: delay + wi * 0.14,
-                duration: 1.1,
-                ease: [0.16, 1, 0.3, 1],
+                delay: delay + wi * 0.13,
+                duration: 0.9,
+                ease: [0.22, 1, 0.36, 1],
               }}
-              className={`${shineClass} inline-block`}
+              className={`${shineClass} inline-block word-float`}
+              style={{
+                animationDelay: `0s, ${floatDelay}s`,
+                animationDuration: `3s, ${floatDuration}s`,
+              } as CSSProperties}
             >
               {word.text}
             </motion.span>
