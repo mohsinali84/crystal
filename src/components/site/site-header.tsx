@@ -115,7 +115,7 @@ export function SiteHeader() {
           {/* CTA + mobile toggle */}
           <div className="flex items-center gap-3">
             <a
-              href="https://wa.me/919999999999?text=Hello%20Crystal%20Farm%20House%2C%20I%27d%20like%20to%20enquire%20about%20availability"
+              href="https://wa.me/923361111669?text=Hello%20Crystal%20Farm%20House%2C%20I%27d%20like%20to%20enquire%20about%20availability"
               target="_blank"
               rel="noopener noreferrer"
               className="hidden sm:inline-flex items-center gap-2 rounded-full bg-[#2c5f2d] px-5 py-2.5 text-sm font-semibold text-[#faf6ec] shadow-md shadow-[#2c5f2d]/20 transition-all duration-300 hover:bg-[#1a3d1a] hover:shadow-lg hover:-translate-y-0.5"
@@ -160,7 +160,7 @@ export function SiteHeader() {
             </a>
           ))}
           <a
-            href="https://wa.me/919999999999?text=Hello%20Crystal%20Farm%20House%2C%20I%27d%20like%20to%20enquire%20about%20availability"
+            href="https://wa.me/923361111669?text=Hello%20Crystal%20Farm%20House%2C%20I%27d%20like%20to%20enquire%20about%20availability"
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setOpen(false)}

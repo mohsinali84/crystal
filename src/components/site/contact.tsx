@@ -1,33 +1,40 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { MapPin, Phone, Mail, Clock, MessageCircle, Instagram, Facebook } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, MessageCircle, Instagram, Facebook, Music2 } from "lucide-react";
 
+// WhatsApp number: 0336 1111669 → international format 923361111669
+const WHATSAPP_NUMBER = "923361111669";
 const WHATSAPP_URL =
-  "https://wa.me/919999999999?text=Hello%20Crystal%20Farm%20House%2C%20I%27d%20like%20to%20enquire%20about%20availability";
+  `https://wa.me/${WHATSAPP_NUMBER}?text=Hello%20Crystal%20Farm%2C%20I%27d%20like%20to%20enquire%20about%20availability`;
 
 // Google Maps link for Karachi, Pakistan (Crystal Farm location)
 const MAPS_URL =
   "https://www.google.com/maps/place/Karachi,+Pakistan/@24.86175,67.001607,18z/data=!4m15!1m8!3m7!1s0x3eb33e06651d4bbf:0x9cf92f44555a0c23!2sKarachi,+Pakistan!3b1!8m2!3d24.8607343!4d67.0011364!16zL20vMDRjam4!3m5!1s0x3eb33e06651d4bbf:0x9cf92f44555a0c23!8m2!3d24.8607343!4d67.0011364!16zL20vMDRjam4?hl=en-US&entry=ttu&g_ep=EgoyMDI2MDcyOS4wIKXMDSoASAFQAw%3D%3D";
 
+// Social links
+const FACEBOOK_URL = "https://www.facebook.com/crystalfarmpk";
+const INSTAGRAM_URL = "https://instagram.com/crystalfarmpk";
+const TIKTOK_URL = "https://www.tiktok.com/@crystalfarmpk";
+
 const CONTACT_INFO = [
   {
     icon: MapPin,
     label: "Location",
-    value: "Crystal Farm, Gadap Town, Karachi, Pakistan",
+    value: "Crystal Farm, Safari Block, Dua Greens Society, Gadap, Pakistan",
     href: MAPS_URL,
   },
   {
     icon: Phone,
-    label: "Call us",
-    value: "+91 99999 99999",
-    href: "tel:+919999999999",
+    label: "Call / WhatsApp",
+    value: "0336 1111669",
+    href: `tel:+${WHATSAPP_NUMBER}`,
   },
   {
     icon: Mail,
     label: "Email",
-    value: "stay@crystalfarmhouse.com",
-    href: "mailto:stay@crystalfarmhouse.com",
+    value: "ctclfarm@gmail.com",
+    href: "mailto:ctclfarm@gmail.com",
   },
   {
     icon: Clock,
@@ -131,7 +138,7 @@ export function Contact() {
                 View on Google Maps
               </a>
               <a
-                href="https://instagram.com"
+                href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
@@ -140,13 +147,22 @@ export function Contact() {
                 <Instagram className="h-5 w-5" />
               </a>
               <a
-                href="https://facebook.com"
+                href={FACEBOOK_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
                 className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-[#faf6ec] ring-1 ring-white/20 transition hover:bg-white/20"
               >
                 <Facebook className="h-5 w-5" />
+              </a>
+              <a
+                href={TIKTOK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="TikTok"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-[#faf6ec] ring-1 ring-white/20 transition hover:bg-white/20"
+              >
+                <Music2 className="h-5 w-5" />
               </a>
             </div>
 
@@ -197,7 +213,7 @@ export function Contact() {
                 const guests = fd.get("guests");
                 const message = fd.get("message");
                 const text = `Hello Crystal Farm House!%0A%0AName: ${name}%0APhone: ${phone}%0APreferred date: ${date}%0AGuests: ${guests}%0AMessage: ${message}`;
-                window.open(`https://wa.me/919999999999?text=${text}`, "_blank");
+                window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank");
               }}
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

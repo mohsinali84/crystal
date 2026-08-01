@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 
 const WHATSAPP_URL =
-  "https://wa.me/919999999999?text=Hello%20Crystal%20Farm%2C%20I%27d%20like%20to%20book%20a%20slot";
+  "https://wa.me/923361111669?text=Hello%20Crystal%20Farm%2C%20I%27d%20like%20to%20book%20a%20slot";
 
 const FACILITIES = [
   { icon: Waves, text: "Designer Big Pool + separate Kids pool with rain shower" },

@@ -1,6 +1,6 @@
 "use client";
 
-import { Leaf, MapPin, Phone, Mail, ArrowUp } from "lucide-react";
+import { Leaf, MapPin, Phone, Mail, ArrowUp, Facebook, Instagram, Music2 } from "lucide-react";
 
 const NAV = [
   { label: "Home", href: "#home" },
@@ -10,6 +10,10 @@ const NAV = [
   { label: "Packages", href: "#packages" },
   { label: "Contact", href: "#contact" },
 ];
+
+const FACEBOOK_URL = "https://www.facebook.com/crystalfarmpk";
+const INSTAGRAM_URL = "https://instagram.com/crystalfarmpk";
+const TIKTOK_URL = "https://www.tiktok.com/@crystalfarmpk";
 
 export function SiteFooter() {
   return (
@@ -77,22 +81,52 @@ export function SiteFooter() {
                   rel="noopener noreferrer"
                   className="text-[#cfe2a3]/80 hover:text-[#97bc62] transition-colors"
                 >
-                  Crystal Farm, Gadap Town, Karachi, Pakistan
+                  Crystal Farm, Safari Block, Dua Greens Society, Gadap, Pakistan
                 </a>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="h-4 w-4 text-[#97bc62] flex-none" />
-                <a href="tel:+919999999999" className="text-[#cfe2a3]/80 hover:text-[#97bc62] transition-colors">
-                  +91 99999 99999
+                <a href="tel:+923361111669" className="text-[#cfe2a3]/80 hover:text-[#97bc62] transition-colors">
+                  0336 1111669
                 </a>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="h-4 w-4 text-[#97bc62] flex-none" />
-                <a href="mailto:stay@crystalfarmhouse.com" className="text-[#cfe2a3]/80 hover:text-[#97bc62] transition-colors">
-                  stay@crystalfarmhouse.com
+                <a href="mailto:ctclfarm@gmail.com" className="text-[#cfe2a3]/80 hover:text-[#97bc62] transition-colors">
+                  ctclfarm@gmail.com
                 </a>
               </li>
             </ul>
+            {/* Social links */}
+            <div className="mt-5 flex items-center gap-3">
+              <a
+                href={FACEBOOK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-[#faf6ec] ring-1 ring-white/20 transition hover:bg-white/20"
+              >
+                <Facebook className="h-4 w-4" />
+              </a>
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-[#faf6ec] ring-1 ring-white/20 transition hover:bg-white/20"
+              >
+                <Instagram className="h-4 w-4" />
+              </a>
+              <a
+                href={TIKTOK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="TikTok"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-[#faf6ec] ring-1 ring-white/20 transition hover:bg-white/20"
+              >
+                <Music2 className="h-4 w-4" />
+              </a>
+            </div>
           </div>
         </div>
 
