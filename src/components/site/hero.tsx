@@ -273,6 +273,9 @@ function FloodLine({
         // Fast floating: shorter duration + smaller delay steps.
         const floatDelay = (wi * 0.18).toFixed(2);
         const floatDuration = (1.6 + (wi % 3) * 0.3).toFixed(2);
+        // Wave shine: stagger the shine delay per word so the shimmer
+        // travels across words like a continuous wave.
+        const shineDelay = (wi * 0.35).toFixed(2);
         const shineClass = word.highlight ? "word-shine-darkyellow" : "word-shine";
         return (
           <span
@@ -289,7 +292,7 @@ function FloodLine({
               }}
               className={`${shineClass} inline-block word-float`}
               style={{
-                animationDelay: `0s, ${floatDelay}s`,
+                animationDelay: `${shineDelay}s, ${floatDelay}s`,
                 animationDuration: `2.5s, ${floatDuration}s`,
               } as CSSProperties}
             >

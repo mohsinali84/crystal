@@ -104,9 +104,9 @@ export function Packages() {
           </div>
         </div>
 
-        {/* Facilities — vertical timeline design.
-            Each facility is a vertical row: number + icon (centered) on top,
-            text below, connected by a vertical line. */}
+        {/* Facilities — square boxes with VARIETY of shapes.
+            Each facility card is a square with a different shape:
+            cut-corner, arch, hexagon, blob, leaf, circle. */}
         <div className="mt-16">
           <div className="mx-auto max-w-2xl text-center mb-10">
             <span className="inline-flex items-center gap-3 text-xs uppercase tracking-[0.3em] font-semibold mb-3 text-[#2c5f2d]">
@@ -119,62 +119,53 @@ export function Packages() {
             </h3>
           </div>
 
-          {/* Vertical timeline list */}
-          <div className="relative mx-auto max-w-3xl">
-            {/* Vertical connecting line */}
-            <div className="absolute left-6 sm:left-1/2 top-0 bottom-0 w-px -translate-x-1/2 bg-gradient-to-b from-[#97bc62]/40 via-[#f5b800]/40 to-[#97bc62]/40" />
+          {/* Variety-shape square boxes grid */}
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            {FACILITIES.map((f, i) => {
+              const Icon = f.icon;
+              // Cycle through variety of shapes
+              const shapes = [
+                "shape-cutcorner",
+                "shape-arch",
+                "shape-hex",
+                "shape-blob",
+                "rounded-full",
+                "shape-cutcorner",
+                "shape-arch",
+                "shape-hex",
+                "shape-blob",
+                "rounded-full",
+              ];
+              const shapeClass = shapes[i % shapes.length];
+              return (
+                <motion.div
+                  key={f.text}
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true, margin: "-40px" }}
+                  transition={{ delay: (i % 5) * 0.06, duration: 0.5 }}
+                  className={`group relative flex aspect-square flex-col items-center justify-center gap-2 overflow-hidden ${shapeClass} border border-[#e0d6bc] bg-[#fdfaf2] p-3 text-center shadow-sm transition-all duration-300 hover:shadow-md hover:border-[#f5b800]/60 hover:-translate-y-1`}
+                >
+                  {/* Large faded number in background */}
+                  <span className="pointer-events-none absolute right-1 top-0 font-serif text-2xl font-bold text-[#2c5f2d]/5 transition-colors duration-300 group-hover:text-[#f5b800]/15">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
 
-            <div className="space-y-5">
-              {FACILITIES.map((f, i) => {
-                const Icon = f.icon;
-                const isLeft = i % 2 === 0;
-                return (
-                  <motion.div
-                    key={f.text}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-40px" }}
-                    transition={{ delay: i * 0.06, duration: 0.5 }}
-                    className={`relative flex items-center gap-4 ${
-                      isLeft ? "sm:flex-row" : "sm:flex-row-reverse"
-                    }`}
-                  >
-                    {/* Number node on the timeline */}
-                    <div className="relative z-10 flex-none">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-none bg-[#1a3d1a] text-[#f5b800] font-serif text-sm font-bold shadow-md ring-4 ring-[#faf6ec]">
-                        {String(i + 1).padStart(2, "0")}
-                      </div>
-                    </div>
+                  {/* Icon — center */}
+                  <span className="relative z-10 inline-flex h-10 w-10 items-center justify-center shape-cutcorner bg-[#2c5f2d]/10 text-[#2c5f2d] transition-colors duration-300 group-hover:bg-[#f5b800] group-hover:text-[#1a3d1a]">
+                    <Icon className="h-5 w-5" />
+                  </span>
 
-                    {/* Content card */}
-                    <div
-                      className={`flex-1 group rounded-none border border-[#e0d6bc] bg-[#fdfaf2] p-4 shadow-sm transition-all duration-300 hover:shadow-md hover:border-[#f5b800]/60 ${
-                        isLeft ? "sm:text-right" : "sm:text-left"
-                      }`}
-                    >
-                      <div
-                        className={`flex items-center gap-3 ${
-                          isLeft ? "sm:flex-row-reverse" : "flex-row"
-                        }`}
-                      >
-                        <span className="inline-flex h-10 w-10 flex-none items-center justify-center rounded-none bg-[#2c5f2d]/10 text-[#2c5f2d] transition-colors group-hover:bg-[#f5b800] group-hover:text-[#1a3d1a]">
-                          <Icon className="h-5 w-5" />
-                        </span>
-                        <p className="text-sm text-[#3a4226] leading-snug font-medium">
-                          {f.text}
-                        </p>
-                      </div>
-                    </div>
-
-                    {/* Spacer for the other half on desktop */}
-                    <div className="hidden sm:block sm:flex-1" />
-                  </motion.div>
-                );
-              })}
-            </div>
+                  {/* Text — bottom */}
+                  <p className="relative z-10 text-[11px] sm:text-xs text-[#3a4226] leading-snug font-medium">
+                    {f.text}
+                  </p>
+                </motion.div>
+              );
+            })}
           </div>
 
-          <p className="mt-10 text-center font-serif text-lg italic text-[#2c5f2d]">
+          <p className="mt-8 text-center font-serif text-lg italic text-[#2c5f2d]">
             And endless fun all day long 🤩
           </p>
         </div>

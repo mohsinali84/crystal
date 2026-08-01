@@ -348,9 +348,9 @@
   .shape-blob {
     border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%;
   }
-  /* Leaf — pointed top and bottom like a leaf */
+  /* Leaf — subtle angled corners like a leaf (mild, no text clipping) */
   .shape-leaf {
-    border-radius: 0 100% 0 100%;
+    border-radius: 0 35% 0 35%;
   }
   /* Cut corner — all 4 corners clipped diagonally for a faceted square shape.
      Uses a CSS variable --cc (cut size, default 12px) so it works on any size box. */
