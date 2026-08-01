@@ -77,7 +77,7 @@ export function Amenities() {
       <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[#97bc62]/15 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-[#f5b800]/10 blur-3xl" />
 
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mx-auto max-w-2xl text-center">
           <span className="inline-flex items-center gap-3 text-xs uppercase tracking-[0.3em] font-semibold mb-3 text-[#2c5f2d]">
@@ -90,25 +90,23 @@ export function Amenities() {
           </h2>
         </div>
 
-        {/* Facilities list — detailed cards with number, icon, title, and description */}
-        <div className="mt-14 space-y-5">
+        {/* Vertical container boxes — each facility is a vertical box with
+            number on top, icon, title, and description stacked vertically. */}
+        <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2">
           {FACILITIES.map((f, i) => {
             const Icon = f.icon;
-            const isLeft = i % 2 === 0;
             return (
               <motion.div
                 key={f.title}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ delay: (i % 2) * 0.08, duration: 0.6 }}
-                className={`group relative flex flex-col gap-4 overflow-hidden rounded-none border border-[#e0d6bc] bg-[#fdfaf2] p-6 shadow-sm transition-all duration-300 hover:shadow-lg hover:border-[#f5b800]/60 sm:flex-row sm:items-start ${
-                  isLeft ? "sm:flex-row" : "sm:flex-row-reverse"
-                }`}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ delay: (i % 2) * 0.08, duration: 0.5 }}
+                className="group relative flex flex-col overflow-hidden rounded-none border border-[#e0d6bc] bg-[#fdfaf2] p-6 shadow-sm transition-all duration-300 hover:shadow-lg hover:border-[#f5b800]/60 hover:-translate-y-1"
               >
-                {/* Number + Icon — left or right based on alternation */}
-                <div className={`flex flex-none flex-col items-center gap-3 sm:w-32 ${isLeft ? "sm:order-1" : "sm:order-2"}`}>
-                  <div className="flex h-14 w-14 items-center justify-center rounded-none bg-[#1a3d1a] font-serif text-lg font-bold text-[#f5b800] shadow-md transition-colors duration-300 group-hover:bg-[#f5b800] group-hover:text-[#1a3d1a]">
+                {/* Top row: number + icon */}
+                <div className="flex items-center justify-between">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-none bg-[#1a3d1a] font-serif text-base font-bold text-[#f5b800] shadow-md transition-colors duration-300 group-hover:bg-[#f5b800] group-hover:text-[#1a3d1a]">
                     {String(i + 1).padStart(2, "0")}
                   </div>
                   <span className="inline-flex h-12 w-12 items-center justify-center rounded-none bg-[#2c5f2d]/10 text-[#2c5f2d] transition-colors duration-300 group-hover:bg-[#2c5f2d] group-hover:text-[#faf6ec]">
@@ -116,18 +114,18 @@ export function Amenities() {
                   </span>
                 </div>
 
-                {/* Content — title + description */}
-                <div className={`flex-1 ${isLeft ? "sm:order-2 sm:text-left" : "sm:order-1 sm:text-right"}`}>
-                  <div className={`flex items-center gap-2 ${isLeft ? "" : "sm:justify-end"}`}>
-                    <span className="font-serif text-xs font-bold text-[#f5b800]">—</span>
-                    <h3 className="font-serif text-lg sm:text-xl font-bold text-[#1a3d1a] leading-tight">
-                      {f.title}
-                    </h3>
-                  </div>
-                  <p className="mt-2 text-sm sm:text-base text-[#3a4226] leading-relaxed">
-                    {f.desc}
-                  </p>
+                {/* Title with dash */}
+                <div className="mt-4 flex items-center gap-2">
+                  <span className="font-serif text-sm font-bold text-[#f5b800]">—</span>
+                  <h3 className="font-serif text-base sm:text-lg font-bold text-[#1a3d1a] leading-tight">
+                    {f.title}
+                  </h3>
                 </div>
+
+                {/* Description */}
+                <p className="mt-3 text-sm text-[#3a4226] leading-relaxed flex-1">
+                  {f.desc}
+                </p>
               </motion.div>
             );
           })}
