@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { MapPin, Phone, Mail, Clock, MessageCircle, Instagram, Facebook, Music2 } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, MessageCircle, Instagram, Facebook, Youtube, Music2 } from "lucide-react";
 
 // WhatsApp number: 0336 1111669 → international format 923361111669
 const WHATSAPP_NUMBER = "923361111669";
@@ -16,6 +16,7 @@ const MAPS_URL =
 const FACEBOOK_URL = "https://www.facebook.com/crystalfarmpk";
 const INSTAGRAM_URL = "https://instagram.com/crystalfarmpk";
 const TIKTOK_URL = "https://www.tiktok.com/@crystalfarmpk";
+const YOUTUBE_URL = "https://www.youtube.com/watch?v=5Y4KUZhoZPY";
 
 const CONTACT_INFO = [
   {
@@ -142,7 +143,7 @@ export function Contact() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-[#faf6ec] ring-1 ring-white/20 transition hover:bg-white/20"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-tr from-[#feda75] via-[#d62976] to-[#962fbf] text-white shadow-lg transition-transform duration-300 hover:scale-110"
               >
                 <Instagram className="h-5 w-5" />
               </a>
@@ -151,16 +152,25 @@ export function Contact() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-[#faf6ec] ring-1 ring-white/20 transition hover:bg-white/20"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#1877f2] text-white shadow-lg transition-transform duration-300 hover:scale-110"
               >
                 <Facebook className="h-5 w-5" />
+              </a>
+              <a
+                href={YOUTUBE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="YouTube"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#ff0000] text-white shadow-lg transition-transform duration-300 hover:scale-110"
+              >
+                <Youtube className="h-5 w-5" />
               </a>
               <a
                 href={TIKTOK_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="TikTok"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-[#faf6ec] ring-1 ring-white/20 transition hover:bg-white/20"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-black text-white shadow-lg ring-1 ring-white/30 transition-transform duration-300 hover:scale-110"
               >
                 <Music2 className="h-5 w-5" />
               </a>

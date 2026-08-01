@@ -1,6 +1,6 @@
 "use client";
 
-import { Leaf, MapPin, Phone, Mail, ArrowUp, Facebook, Instagram, Music2 } from "lucide-react";
+import { Leaf, MapPin, Phone, Mail, ArrowUp, Facebook, Instagram, Youtube, Music2 } from "lucide-react";
 
 const NAV = [
   { label: "Home", href: "#home" },
@@ -14,6 +14,7 @@ const NAV = [
 const FACEBOOK_URL = "https://www.facebook.com/crystalfarmpk";
 const INSTAGRAM_URL = "https://instagram.com/crystalfarmpk";
 const TIKTOK_URL = "https://www.tiktok.com/@crystalfarmpk";
+const YOUTUBE_URL = "https://www.youtube.com/watch?v=5Y4KUZhoZPY";
 
 export function SiteFooter() {
   return (
@@ -97,32 +98,41 @@ export function SiteFooter() {
                 </a>
               </li>
             </ul>
-            {/* Social links */}
+            {/* Social links — colorful brand icons */}
             <div className="mt-5 flex items-center gap-3">
-              <a
-                href={FACEBOOK_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-[#faf6ec] ring-1 ring-white/20 transition hover:bg-white/20"
-              >
-                <Facebook className="h-4 w-4" />
-              </a>
               <a
                 href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-[#faf6ec] ring-1 ring-white/20 transition hover:bg-white/20"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-tr from-[#feda75] via-[#d62976] to-[#962fbf] text-white shadow-md transition-transform duration-300 hover:scale-110"
               >
                 <Instagram className="h-4 w-4" />
+              </a>
+              <a
+                href={FACEBOOK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#1877f2] text-white shadow-md transition-transform duration-300 hover:scale-110"
+              >
+                <Facebook className="h-4 w-4" />
+              </a>
+              <a
+                href={YOUTUBE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="YouTube"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#ff0000] text-white shadow-md transition-transform duration-300 hover:scale-110"
+              >
+                <Youtube className="h-4 w-4" />
               </a>
               <a
                 href={TIKTOK_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="TikTok"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-[#faf6ec] ring-1 ring-white/20 transition hover:bg-white/20"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-black text-white shadow-md ring-1 ring-white/30 transition-transform duration-300 hover:scale-110"
               >
                 <Music2 className="h-4 w-4" />
               </a>
