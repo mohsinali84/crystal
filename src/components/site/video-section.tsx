@@ -54,7 +54,7 @@ export function VideoSection() {
           <div className="relative aspect-video w-full overflow-hidden rounded-xl border-4 border-[#b8860b] bg-black shadow-2xl">
             <iframe
               className="absolute inset-0 h-full w-full"
-              src="https://www.youtube.com/embed/5Y4KUZhoZPY?rel=0&modestbranding=1"
+              src="https://www.youtube.com/embed/5Y4KUZhoZPY?rel=0&modestbranding=1&autoplay=1&mute=1&loop=1&playlist=5Y4KUZhoZPY&controls=1"
               title="Crystal Farm House — Experience in Motion"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowFullScreen
