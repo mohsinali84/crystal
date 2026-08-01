@@ -128,16 +128,18 @@ export function Hero() {
           <FloodLine words={line2Words} delay={0.8} />
         </h1>
 
-        {/* Subtext */}
-        <motion.p
+        {/* Subtext — 4 line breaks */}
+        <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.8, duration: 0.9 }}
           className="mt-7 max-w-2xl text-base sm:text-lg text-white/85 leading-relaxed"
         >
-          Your private sanctuary of lush gardens, sparkling pools, and unforgettable
-          moments. Perfect for family getaways, celebrations, and serene retreats.
-        </motion.p>
+          <p>Your private sanctuary of lush gardens,</p>
+          <p>sparkling pools, and unforgettable moments.</p>
+          <p>Perfect for family getaways, celebrations,</p>
+          <p>and serene retreats.</p>
+        </motion.div>
 
         {/* CTAs — stacked vertically (View Packages UP, Book via WhatsApp DOWN) */}
         <motion.div
