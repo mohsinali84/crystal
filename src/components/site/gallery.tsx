@@ -4,20 +4,30 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 
-type Shape = "square" | "tall" | "wide" | "round";
+type Shape = "arch" | "hex" | "blob" | "leaf" | "circle" | "square";
 type Shot = { src: string; alt: string; caption: string; shape: Shape };
 
-// Mixed shapes for a dynamic, magazine-style layout.
+// Creative mixed shapes — arch, hexagon, blob, leaf, circle, square.
+// Each image gets a unique artistic shape for a fresh magazine look.
 const SHOTS: Shot[] = [
-  { src: "/images/slide-aerial.jpg", alt: "Aerial view of the property", caption: "Aerial View", shape: "wide" },
-  { src: "/images/slide-night-pool.jpg", alt: "Pool lit up at night", caption: "Night Pool", shape: "tall" },
-  { src: "/images/slide-bedroom.jpg", alt: "Bedroom interior", caption: "Bedroom", shape: "square" },
-  { src: "/images/slide-foosball.jpg", alt: "Foosball game lounge", caption: "Games Lounge", shape: "round" },
-  { src: "/images/slide-aerial2.jpg", alt: "Garden estate aerial", caption: "Garden Estate", shape: "tall" },
+  { src: "/images/slide-aerial.jpg", alt: "Aerial view of the property", caption: "Aerial View", shape: "arch" },
+  { src: "/images/slide-night-pool.jpg", alt: "Pool lit up at night", caption: "Night Pool", shape: "hex" },
+  { src: "/images/slide-bedroom.jpg", alt: "Bedroom interior", caption: "Bedroom", shape: "blob" },
+  { src: "/images/slide-foosball.jpg", alt: "Foosball game lounge", caption: "Games Lounge", shape: "circle" },
+  { src: "/images/slide-aerial2.jpg", alt: "Garden estate aerial", caption: "Garden Estate", shape: "leaf" },
   { src: "/images/night-view.jpg", alt: "Property at night", caption: "Night View", shape: "square" },
-  { src: "/images/property-aerial.jpg", alt: "The whole property", caption: "The Property", shape: "wide" },
-  { src: "/images/extra-view.jpeg", alt: "Lush green grounds", caption: "Green Grounds", shape: "round" },
+  { src: "/images/property-aerial.jpg", alt: "The whole property", caption: "The Property", shape: "arch" },
+  { src: "/images/extra-view.jpeg", alt: "Lush green grounds", caption: "Green Grounds", shape: "blob" },
 ];
+
+const SHAPE_CLASS: Record<Shape, string> = {
+  arch: "shape-arch",
+  hex: "shape-hex",
+  blob: "shape-blob",
+  leaf: "shape-leaf",
+  circle: "rounded-full",
+  square: "rounded-none",
+};
 
 export function Gallery() {
   const [lightbox, setLightbox] = useState<number | null>(null);
@@ -56,29 +66,30 @@ export function Gallery() {
           </p>
         </div>
 
-        {/* Mixed-shape gallery — magazine-style layout with 4 shape variants:
-            square, tall, wide, round. Each item has its own aspect ratio + radius. */}
-        <div className="mt-14 grid grid-cols-2 gap-4 sm:gap-5 sm:grid-cols-3 lg:grid-cols-4 auto-rows-[minmax(0,auto)]">
+        {/* Creative mixed-shape gallery — each image has a unique artistic shape:
+            arch, hexagon, blob, leaf, circle, square. Centered flex wrap layout
+            so shapes can have their own breathing room. */}
+        <div className="mt-16 flex flex-wrap items-center justify-center gap-5 sm:gap-8">
           {SHOTS.map((shot, i) => {
-            const shapeClasses =
-              shot.shape === "wide"
-                ? "aspect-[4/3] col-span-2 rounded-none"
-                : shot.shape === "tall"
-                ? "aspect-[3/4] row-span-2 rounded-none"
-                : shot.shape === "round"
-                ? "aspect-square rounded-full"
-                : "aspect-square rounded-none";
+            // Alternate sizes for visual rhythm
+            const sizeClass =
+              i % 3 === 0
+                ? "h-52 w-52 sm:h-64 sm:w-64"
+                : i % 3 === 1
+                ? "h-44 w-44 sm:h-56 sm:w-56"
+                : "h-48 w-48 sm:h-60 sm:w-60";
 
             return (
               <motion.button
                 key={`${shot.src}-${i}`}
                 type="button"
                 onClick={() => openAt(i)}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
+                initial={{ opacity: 0, scale: 0.8, y: 30 }}
+                whileInView={{ opacity: 1, scale: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
-                transition={{ delay: (i % 4) * 0.08, duration: 0.5 }}
-                className={`group relative overflow-hidden shadow-md ring-1 ring-[#e0d6bc] focus:outline-none focus:ring-2 focus:ring-[#2c5f2d] transition-shadow hover:shadow-xl ${shapeClasses}`}
+                transition={{ delay: (i % 4) * 0.1, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                whileHover={{ scale: 1.05, rotate: i % 2 === 0 ? 2 : -2 }}
+                className={`group relative overflow-hidden shadow-lg ring-1 ring-[#e0d6bc] focus:outline-none focus:ring-2 focus:ring-[#2c5f2d] transition-shadow hover:shadow-2xl ${SHAPE_CLASS[shot.shape]} ${sizeClass}`}
               >
                 { }
                 <img
@@ -87,33 +98,22 @@ export function Gallery() {
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
                 {/* Gradient overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/0 to-black/0 opacity-80 transition-opacity duration-300 group-hover:opacity-100" />
-                {/* Shape badge — top-left */}
-                <div className="absolute top-3 left-3">
-                  <span className="inline-flex items-center rounded-full bg-[#f5b800]/90 px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider text-[#1a3d1a] backdrop-blur-sm">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/0 to-black/0 opacity-70 transition-opacity duration-300 group-hover:opacity-90" />
+                {/* Center caption on hover */}
+                <div className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                  <div className="rounded-full bg-black/50 px-3 py-1.5 text-center backdrop-blur-sm">
+                    <p className="text-[9px] uppercase tracking-widest text-[#f5b800] font-bold">
+                      {String(i + 1).padStart(2, "0")}
+                    </p>
+                    <p className="text-xs font-medium text-white leading-tight">{shot.caption}</p>
+                  </div>
+                </div>
+                {/* Shape label — bottom corner on hover */}
+                <div className="absolute bottom-2 left-1/2 -translate-x-1/2 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                  <span className="rounded-full bg-[#f5b800]/90 px-2 py-0.5 text-[8px] font-bold uppercase tracking-wider text-[#1a3d1a]">
                     {shot.shape}
                   </span>
                 </div>
-                {/* Caption — bottom */}
-                {shot.shape !== "round" && (
-                  <div className="absolute bottom-0 left-0 right-0 p-4 text-left translate-y-1 opacity-90 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                    <p className="text-[10px] uppercase tracking-widest text-[#f5b800] font-semibold">
-                      {String(i + 1).padStart(2, "0")}
-                    </p>
-                    <p className="text-sm font-medium text-white">{shot.caption}</p>
-                  </div>
-                )}
-                {/* Round shape — center caption on hover */}
-                {shot.shape === "round" && (
-                  <div className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                    <div className="rounded-full bg-black/50 px-4 py-2 text-center backdrop-blur-sm">
-                      <p className="text-[10px] uppercase tracking-widest text-[#f5b800] font-semibold">
-                        {String(i + 1).padStart(2, "0")}
-                      </p>
-                      <p className="text-xs font-medium text-white">{shot.caption}</p>
-                    </div>
-                  </div>
-                )}
               </motion.button>
             );
           })}

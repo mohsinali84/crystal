@@ -4,7 +4,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /* Force Tailwind to include these custom classes (used dynamically in components) */
-@source inline("word-shine word-shine-gold word-shine-darkyellow word-shine-orange word-float heading-shine logo-shine logo-shine-sweep");
+@source inline("word-shine word-shine-gold word-shine-darkyellow word-shine-orange word-float heading-shine logo-shine logo-shine-sweep shape-arch shape-hex shape-blob shape-leaf");
 
 @theme inline {
   --color-background: var(--background);
@@ -330,6 +330,27 @@
       word-shine 2.5s linear infinite,
       word-float var(--float-duration, 2s) ease-in-out var(--float-delay, 0s) infinite;
     will-change: background-position, transform;
+  }
+
+  /* Creative gallery shapes — clip-path based for a fresh, artistic look. */
+  /* Arch — rounded top like a doorway/window, sharp bottom */
+  .shape-arch {
+    border-top-left-radius: 9999px;
+    border-top-right-radius: 9999px;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+  /* Hexagon — six-sided polygon */
+  .shape-hex {
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  }
+  /* Organic blob — asymmetric smooth blob */
+  .shape-blob {
+    border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%;
+  }
+  /* Leaf — pointed top and bottom like a leaf */
+  .shape-leaf {
+    border-radius: 0 100% 0 100%;
   }
 }
 
