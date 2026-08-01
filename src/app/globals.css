@@ -352,17 +352,19 @@
   .shape-leaf {
     border-radius: 0 100% 0 100%;
   }
-  /* Cut corner — all 4 corners clipped diagonally for a faceted square shape */
+  /* Cut corner — all 4 corners clipped diagonally for a faceted square shape.
+     Uses a CSS variable --cc (cut size, default 12px) so it works on any size box. */
   .shape-cutcorner {
+    --cc: 12px;
     clip-path: polygon(
-      14px 0,
-      calc(100% - 14px) 0,
-      100% 14px,
-      100% calc(100% - 14px),
-      calc(100% - 14px) 100%,
-      14px 100%,
-      0 calc(100% - 14px),
-      0 14px
+      var(--cc) 0,
+      calc(100% - var(--cc)) 0,
+      100% var(--cc),
+      100% calc(100% - var(--cc)),
+      calc(100% - var(--cc)) 100%,
+      var(--cc) 100%,
+      0 calc(100% - var(--cc)),
+      0 var(--cc)
     );
   }
 }
