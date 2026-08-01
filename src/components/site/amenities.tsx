@@ -90,9 +90,9 @@ export function Amenities() {
           </h2>
         </div>
 
-        {/* Vertical container boxes — each facility is a vertical box with
-            number on top, icon, title, and description stacked vertically. */}
-        <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2">
+        {/* Vertical container boxes — single centered column, one facility per row.
+            Each box has number+icon on the left, title+description on the right. */}
+        <div className="mx-auto mt-14 flex max-w-3xl flex-col gap-5">
           {FACILITIES.map((f, i) => {
             const Icon = f.icon;
             return (
@@ -102,11 +102,11 @@ export function Amenities() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ delay: (i % 2) * 0.08, duration: 0.5 }}
-                className="group relative flex flex-col overflow-hidden rounded-none border border-[#e0d6bc] bg-[#fdfaf2] p-6 shadow-sm transition-all duration-300 hover:shadow-lg hover:border-[#f5b800]/60 hover:-translate-y-1"
+                className="group relative flex flex-col gap-4 overflow-hidden rounded-none border border-[#e0d6bc] bg-[#fdfaf2] p-6 shadow-sm transition-all duration-300 hover:shadow-lg hover:border-[#f5b800]/60 sm:flex-row sm:items-start"
               >
-                {/* Top row: number + icon */}
-                <div className="flex items-center justify-between">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-none bg-[#1a3d1a] font-serif text-base font-bold text-[#f5b800] shadow-md transition-colors duration-300 group-hover:bg-[#f5b800] group-hover:text-[#1a3d1a]">
+                {/* Number + Icon — left side, stacked vertically */}
+                <div className="flex flex-none flex-col items-center gap-3 sm:w-24">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-none bg-[#1a3d1a] font-serif text-lg font-bold text-[#f5b800] shadow-md transition-colors duration-300 group-hover:bg-[#f5b800] group-hover:text-[#1a3d1a]">
                     {String(i + 1).padStart(2, "0")}
                   </div>
                   <span className="inline-flex h-12 w-12 items-center justify-center rounded-none bg-[#2c5f2d]/10 text-[#2c5f2d] transition-colors duration-300 group-hover:bg-[#2c5f2d] group-hover:text-[#faf6ec]">
@@ -114,18 +114,18 @@ export function Amenities() {
                   </span>
                 </div>
 
-                {/* Title with dash */}
-                <div className="mt-4 flex items-center gap-2">
-                  <span className="font-serif text-sm font-bold text-[#f5b800]">—</span>
-                  <h3 className="font-serif text-base sm:text-lg font-bold text-[#1a3d1a] leading-tight">
-                    {f.title}
-                  </h3>
+                {/* Content — title + description (right side) */}
+                <div className="flex-1 text-left">
+                  <div className="flex items-center gap-2">
+                    <span className="font-serif text-xs font-bold text-[#f5b800]">—</span>
+                    <h3 className="font-serif text-lg sm:text-xl font-bold text-[#1a3d1a] leading-tight">
+                      {f.title}
+                    </h3>
+                  </div>
+                  <p className="mt-2 text-sm sm:text-base text-[#3a4226] leading-relaxed">
+                    {f.desc}
+                  </p>
                 </div>
-
-                {/* Description */}
-                <p className="mt-3 text-sm text-[#3a4226] leading-relaxed flex-1">
-                  {f.desc}
-                </p>
               </motion.div>
             );
           })}
