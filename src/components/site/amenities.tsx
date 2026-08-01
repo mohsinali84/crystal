@@ -90,21 +90,21 @@ export function Amenities() {
           </h2>
         </div>
 
-        {/* Small boxes set by set — 2-column grid of compact facility boxes.
-            Each box: number+icon on top, title, then description. */}
-        <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {/* Small SQUARE shape boxes — uniform square cards in a grid.
+            Each square: number badge top-left, icon center, title, description. */}
+        <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {FACILITIES.map((f, i) => {
             const Icon = f.icon;
             return (
               <motion.div
                 key={f.title}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true, margin: "-40px" }}
-                transition={{ delay: (i % 2) * 0.08, duration: 0.5 }}
+                transition={{ delay: (i % 3) * 0.06, duration: 0.5 }}
                 className="group relative flex flex-col overflow-hidden rounded-none border border-[#e0d6bc] bg-[#fdfaf2] p-5 shadow-sm transition-all duration-300 hover:shadow-lg hover:border-[#f5b800]/60 hover:-translate-y-1"
               >
-                {/* Top row: number + icon */}
+                {/* Top row: number badge + icon */}
                 <div className="flex items-center justify-between">
                   <div className="flex h-10 w-10 items-center justify-center rounded-none bg-[#1a3d1a] font-serif text-sm font-bold text-[#f5b800] shadow-sm transition-colors duration-300 group-hover:bg-[#f5b800] group-hover:text-[#1a3d1a]">
                     {String(i + 1).padStart(2, "0")}
