@@ -13,8 +13,8 @@ export function About() {
       <div className="pointer-events-none absolute -bottom-24 -right-24 h-72 w-72 rounded-full bg-[#f5b800]/10 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Equal 50/50 split — TEXT on LEFT, PICTURE on RIGHT. Small gap so they sit close together. */}
-        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-8">
+        {/* Equal 50/50 split — TEXT on LEFT, PICTURE on RIGHT. Very small gap so they sit close together. */}
+        <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-2 lg:gap-4">
           {/* Text content — LEFT column (left of the picture).
               Left-aligned, vertically centered with the picture. */}
           <motion.div
