@@ -15,16 +15,56 @@ import {
 } from "lucide-react";
 
 const FACILITIES = [
-  { icon: Waves, text: "Designer Big Pool + separate Kids pool with rain shower" },
-  { icon: ShowerHead, text: "3 washrooms + changing rooms + shower area" },
-  { icon: Flame, text: "BBQ Area" },
-  { icon: Trees, text: "Big Lush Green Lawn" },
-  { icon: Gamepad2, text: "Indoor Games: Dabbo, Patti" },
-  { icon: BedDouble, text: "2 Bedrooms with attached baths + Balcony with sunset view" },
-  { icon: UtensilsCrossed, text: "Furnished Kitchen" },
-  { icon: Zap, text: "Generator backup" },
-  { icon: Baby, text: "Indoor dining + Sitting area + Swings & Sea-saw" },
-  { icon: ShieldCheck, text: "Safe, secure & family-friendly environment" },
+  {
+    icon: Waves,
+    title: "Designer Big Pool + Kids Pool",
+    desc: "Enjoy a refreshing day by our big designer swimming pool, perfect for families and friends. We also have a separate kids' pool where children can safely have fun. The rain shower adds to the experience and keeps everyone refreshed. It's a great place to relax, swim, and enjoy time together.",
+  },
+  {
+    icon: ShowerHead,
+    title: "Washrooms, Changing Rooms & Shower Area",
+    desc: "The farmhouse has 3 clean washrooms along with changing rooms and a separate shower area. Everything is kept neat and convenient for guests, especially after enjoying the pool. You can easily change, freshen up, and get ready without any hassle.",
+  },
+  {
+    icon: Flame,
+    title: "BBQ Area",
+    desc: "Our BBQ area is a great spot to enjoy a meal with your family and friends. Bring your favorite BBQ items, fire up the grill, and enjoy a relaxed outdoor meal. It's especially nice for evening gatherings and family get-togethers.",
+  },
+  {
+    icon: Trees,
+    title: "Big Lush Green Lawn",
+    desc: "The large green lawn gives you plenty of space to sit, relax, and enjoy the outdoors. Kids can play around while families spend time together. You can also use the lawn for small gatherings, games, photos, or simply enjoy the fresh open space.",
+  },
+  {
+    icon: Gamepad2,
+    title: "Indoor Games: Dabbo & Patti",
+    desc: "When you want to take a break from swimming and outdoor activities, you can enjoy some indoor games. Dabbo and Patti are available for some simple, fun competition with family and friends. It's a nice way to spend time together, especially in the evening.",
+  },
+  {
+    icon: BedDouble,
+    title: "2 Bedrooms with Attached Baths & Sunset Balcony",
+    desc: "There are 2 comfortable bedrooms, both with attached bathrooms for added privacy and convenience. After a busy day, you can relax and get some proper rest. The balcony is a special spot to sit back and enjoy the beautiful sunset views.",
+  },
+  {
+    icon: UtensilsCrossed,
+    title: "Furnished Kitchen",
+    desc: "The farmhouse has a furnished kitchen where you can prepare your own meals during your stay. It's convenient for families who prefer homemade food. You can easily prepare breakfast, lunch, dinner, or snacks whenever you like.",
+  },
+  {
+    icon: Zap,
+    title: "Generator Backup",
+    desc: "We have generator backup so you can continue enjoying your stay even if there is a power interruption. It helps keep the important facilities running and makes your time at the farmhouse more comfortable and convenient.",
+  },
+  {
+    icon: Baby,
+    title: "Indoor Dining, Sitting Area, Swings & Sea-Saw",
+    desc: "There is a comfortable indoor sitting and dining area where everyone can sit together, have meals, and relax. For the kids, we also have swings and a sea-saw to keep them entertained. It's a simple setup where the whole family can spend quality time together.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Safe, Secure & Family-Friendly Environment",
+    desc: "The farmhouse is designed with families in mind, offering a peaceful and comfortable environment. You can enjoy your time here with your family without worrying about the usual city noise and busy surroundings. Our aim is to provide a safe, clean, and relaxing place for everyone.",
+  },
 ];
 
 export function Amenities() {
@@ -50,40 +90,44 @@ export function Amenities() {
           </h2>
         </div>
 
-        {/* Square cut-corner facilities grid — each card is a square with
-            cut/diagonal corners (chamfered octagon-like shape), icon on top
-            and text below. */}
-        <div className="mt-14 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+        {/* Facilities list — detailed cards with number, icon, title, and description */}
+        <div className="mt-14 space-y-5">
           {FACILITIES.map((f, i) => {
             const Icon = f.icon;
+            const isLeft = i % 2 === 0;
             return (
               <motion.div
-                key={f.text}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ delay: (i % 5) * 0.06, duration: 0.5 }}
-                className="group relative flex aspect-square flex-col items-center justify-center gap-3 overflow-hidden shape-cutcorner border border-[#e0d6bc] bg-[#fdfaf2] p-4 text-center shadow-sm transition-all duration-300 hover:shadow-md hover:border-[#f5b800]/60 hover:-translate-y-1"
+                key={f.title}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ delay: (i % 2) * 0.08, duration: 0.6 }}
+                className={`group relative flex flex-col gap-4 overflow-hidden rounded-none border border-[#e0d6bc] bg-[#fdfaf2] p-6 shadow-sm transition-all duration-300 hover:shadow-lg hover:border-[#f5b800]/60 sm:flex-row sm:items-start ${
+                  isLeft ? "sm:flex-row" : "sm:flex-row-reverse"
+                }`}
               >
-                {/* Large faded number in the background */}
-                <span className="pointer-events-none absolute right-1 top-0 font-serif text-3xl font-bold text-[#2c5f2d]/5 transition-colors duration-300 group-hover:text-[#f5b800]/15">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-
-                {/* Number badge — top-left corner (cut-corner shape) */}
-                <div className="absolute left-2 top-2 flex h-6 w-6 items-center justify-center shape-cutcorner bg-[#1a3d1a] font-serif text-[10px] font-bold text-[#f5b800] shadow-sm transition-colors duration-300 group-hover:bg-[#f5b800] group-hover:text-[#1a3d1a]">
-                  {String(i + 1).padStart(2, "0")}
+                {/* Number + Icon — left or right based on alternation */}
+                <div className={`flex flex-none flex-col items-center gap-3 sm:w-32 ${isLeft ? "sm:order-1" : "sm:order-2"}`}>
+                  <div className="flex h-14 w-14 items-center justify-center rounded-none bg-[#1a3d1a] font-serif text-lg font-bold text-[#f5b800] shadow-md transition-colors duration-300 group-hover:bg-[#f5b800] group-hover:text-[#1a3d1a]">
+                    {String(i + 1).padStart(2, "0")}
+                  </div>
+                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-none bg-[#2c5f2d]/10 text-[#2c5f2d] transition-colors duration-300 group-hover:bg-[#2c5f2d] group-hover:text-[#faf6ec]">
+                    <Icon className="h-6 w-6" />
+                  </span>
                 </div>
 
-                {/* Icon — center (cut-corner shape) */}
-                <span className="relative z-10 inline-flex h-12 w-12 items-center justify-center shape-cutcorner bg-[#2c5f2d]/10 text-[#2c5f2d] transition-colors duration-300 group-hover:bg-[#f5b800] group-hover:text-[#1a3d1a]">
-                  <Icon className="h-6 w-6" />
-                </span>
-
-                {/* Text — bottom */}
-                <p className="relative z-10 text-xs sm:text-sm text-[#3a4226] leading-snug font-medium">
-                  {f.text}
-                </p>
+                {/* Content — title + description */}
+                <div className={`flex-1 ${isLeft ? "sm:order-2 sm:text-left" : "sm:order-1 sm:text-right"}`}>
+                  <div className={`flex items-center gap-2 ${isLeft ? "" : "sm:justify-end"}`}>
+                    <span className="font-serif text-xs font-bold text-[#f5b800]">—</span>
+                    <h3 className="font-serif text-lg sm:text-xl font-bold text-[#1a3d1a] leading-tight">
+                      {f.title}
+                    </h3>
+                  </div>
+                  <p className="mt-2 text-sm sm:text-base text-[#3a4226] leading-relaxed">
+                    {f.desc}
+                  </p>
+                </div>
               </motion.div>
             );
           })}
