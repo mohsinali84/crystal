@@ -6,6 +6,7 @@ import { Gallery } from "@/components/site/gallery";
 import { Packages } from "@/components/site/packages";
 import { Contact } from "@/components/site/contact";
 import { SiteFooter } from "@/components/site/site-footer";
+import { FloatingWhatsApp } from "@/components/site/floating-whatsapp";
 
 export default function Home() {
   return (
@@ -20,6 +21,7 @@ export default function Home() {
         <Contact />
       </main>
       <SiteFooter />
+      <FloatingWhatsApp />
     </div>
   );
 }
