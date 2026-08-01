@@ -394,11 +394,13 @@
       0 var(--cc)
     );
   }
-  /* Blinking pulse — for the video play button (continuous blink + scale + glow) */
-  .blink-pulse {
-    animation: blink-pulse 1.5s ease-in-out infinite;
-    will-change: transform, opacity, box-shadow;
-  }
+}
+
+/* Blinking pulse — for the video play button (continuous blink + scale + glow).
+   Outside @layer so it always compiles. */
+.blink-pulse {
+  animation: blink-pulse 1.5s ease-in-out infinite;
+  will-change: transform, opacity, box-shadow;
 }
 
 @keyframes logo-shine-sweep {
