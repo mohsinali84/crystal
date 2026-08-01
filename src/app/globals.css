@@ -4,7 +4,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /* Force Tailwind to include these custom classes (used dynamically in components) */
-@source inline("word-shine word-shine-gold word-shine-darkyellow word-shine-orange word-darkwave word-float heading-shine logo-shine logo-shine-sweep shape-arch shape-hex shape-blob shape-leaf shape-cutcorner blink-pulse");
+@source inline("word-shine word-shine-gold word-shine-darkyellow word-shine-orange word-shine-brand word-darkwave word-float heading-shine logo-shine logo-shine-sweep shape-arch shape-hex shape-blob shape-leaf shape-cutcorner blink-pulse");
 
 @theme inline {
   --color-background: var(--background);
@@ -346,6 +346,28 @@
     color: transparent;
     animation: word-shine 2.5s linear infinite;
     filter: drop-shadow(0 2px 12px rgba(255, 122, 24, 0.55));
+    will-change: background-position, transform;
+  }
+  /* Per-word #f5b642 golden shine — used for "Discover Crystal Farm House".
+     Brand golden color #f5b642 with a lighter shimmer sweeping through. */
+  .word-shine-brand {
+    background-image: linear-gradient(
+      110deg,
+      #f5b642 0%,
+      #f5b642 35%,
+      #ffd980 48%,
+      #fff0c4 50%,
+      #ffd980 52%,
+      #f5b642 65%,
+      #f5b642 100%
+    );
+    background-size: 250% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: word-shine 2.5s linear infinite;
+    filter: drop-shadow(0 2px 14px rgba(245, 182, 66, 0.6));
     will-change: background-position, transform;
   }
   /* Continuous gentle float — words bob up and down calmly.
