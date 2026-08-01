@@ -52,7 +52,7 @@ const RATE_GROUPS = [
     slot: "22 Hour Slot",
     icon: CalendarDays,
     tagline: "Full day & night experience",
-    note: "Security Deposit: Rs. 10,000 refundable on entry",
+    note: "Same rates for Public Holidays",
     rates: [
       { label: "Weekday", price: "Rs. 100,000", highlight: true },
       { label: "Weekend", price: "Rs. 120,000", highlight: true },
@@ -290,36 +290,7 @@ export function Packages() {
               );
             })}
           </div>
-
-          <p className="mt-8 text-center text-xs text-[#6b6650]">
-            * Security Deposit: Rs. 10,000 refundable on entry · Same rates apply
-            for Public Holidays
-          </p>
         </div>
-
-        {/* Footer CTA strip */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="mt-16 flex flex-col items-center gap-4 rounded-none border border-[#e0d6bc] bg-[#1a3d1a] px-6 py-8 text-center shadow-xl"
-        >
-          <p className="font-serif text-xl sm:text-2xl font-bold text-[#faf6ec]">
-            📍 Gadap Town, Karachi · Near Gulshan-e-Maymar
-          </p>
-          <p className="text-sm text-[#cfe2a3]">
-            📞 DM or WhatsApp to lock your slot — limited dates available!
-          </p>
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-2 inline-flex items-center gap-2 rounded-none bg-[#25D366] px-7 py-3.5 text-sm font-bold text-white shadow-xl shadow-[#25D366]/30 transition-all duration-300 hover:bg-[#1ebe5d] hover:-translate-y-0.5"
-          >
-            Lock Your Slot Now
-          </a>
-        </motion.div>
       </div>
     </section>
   );
