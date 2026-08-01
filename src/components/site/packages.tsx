@@ -211,78 +211,78 @@ export function Packages() {
                     </div>
                   </div>
 
-                  {/* Long horizontal rate boxes — full width rectangles */}
-                  <div className="mx-auto max-w-4xl space-y-3">
+                  {/* Separate SQUARE cut-corner rate boxes */}
+                  <div className="mx-auto grid max-w-4xl grid-cols-2 gap-4 sm:grid-cols-4">
                     {group.rates.map((rate, ri) => (
                       <motion.div
                         key={rate.label}
-                        initial={{ opacity: 0, x: -30 }}
-                        whileInView={{ opacity: 1, x: 0 }}
+                        initial={{ opacity: 0, scale: 0.9 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
                         viewport={{ once: true, margin: "-40px" }}
                         transition={{ delay: ri * 0.08, duration: 0.5 }}
                         className={
                           rate.highlight
-                            ? "group relative flex items-center justify-between gap-4 overflow-hidden shape-cutcorner px-5 py-4 shadow-xl ring-2 ring-[#f5b800] bg-[#1a3d1a] text-[#faf6ec] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-2xl"
-                            : "group relative flex items-center justify-between gap-4 overflow-hidden shape-cutcorner border border-[#e0d6bc] bg-[#fdfaf2] px-5 py-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md hover:border-[#f5b800]/60"
+                            ? "group relative flex aspect-square flex-col items-center justify-center gap-2 overflow-hidden shape-cutcorner p-4 text-center shadow-xl ring-2 ring-[#f5b800] bg-[#1a3d1a] text-[#faf6ec] transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl"
+                            : "group relative flex aspect-square flex-col items-center justify-center gap-2 overflow-hidden shape-cutcorner border border-[#e0d6bc] bg-[#fdfaf2] p-4 text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-[#f5b800]/60"
                         }
                       >
                         {/* Large faded price currency in background */}
                         <span
                           className={
                             rate.highlight
-                              ? "pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 font-serif text-5xl font-bold text-[#f5b800]/10"
-                              : "pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 font-serif text-5xl font-bold text-[#2c5f2d]/5"
+                              ? "pointer-events-none absolute right-1 top-0 font-serif text-3xl font-bold text-[#f5b800]/10"
+                              : "pointer-events-none absolute right-1 top-0 font-serif text-3xl font-bold text-[#2c5f2d]/5"
                           }
                         >
                           Rs
                         </span>
 
-                        {/* Left: number + label */}
-                        <div className="relative z-10 flex items-center gap-3">
-                          <span
-                            className={
-                              rate.highlight
-                                ? "flex h-9 w-9 flex-none items-center justify-center rounded-none bg-[#f5b800] font-serif text-sm font-bold text-[#1a3d1a]"
-                                : "flex h-9 w-9 flex-none items-center justify-center rounded-none bg-[#1a3d1a] font-serif text-sm font-bold text-[#f5b800]"
-                            }
-                          >
-                            {String(ri + 1).padStart(2, "0")}
-                          </span>
-                          <p
-                            className={
-                              rate.highlight
-                                ? "text-sm sm:text-base font-semibold uppercase tracking-wide text-[#cfe2a3]"
-                                : "text-sm sm:text-base font-semibold uppercase tracking-wide text-[#3a4226]"
-                            }
-                          >
-                            {rate.label}
-                          </p>
+                        {/* Number badge — top-left */}
+                        <div
+                          className={
+                            rate.highlight
+                              ? "absolute left-2 top-2 flex h-7 w-7 items-center justify-center shape-cutcorner bg-[#f5b800] font-serif text-[10px] font-bold text-[#1a3d1a]"
+                              : "absolute left-2 top-2 flex h-7 w-7 items-center justify-center shape-cutcorner bg-[#1a3d1a] font-serif text-[10px] font-bold text-[#f5b800]"
+                          }
+                        >
+                          {String(ri + 1).padStart(2, "0")}
                         </div>
 
-                        {/* Right: price + book button */}
-                        <div className="relative z-10 flex items-center gap-3">
-                          <p
-                            className={
-                              rate.highlight
-                                ? "font-serif text-lg sm:text-2xl font-bold text-[#f5b800]"
-                                : "font-serif text-lg sm:text-2xl font-bold text-[#2c5f2d]"
-                            }
-                          >
-                            {rate.price}
-                          </p>
-                          <a
-                            href={WHATSAPP_URL}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={
-                              rate.highlight
-                                ? "inline-flex items-center justify-center shape-cutcorner bg-[#25D366] px-4 py-2 text-xs font-bold text-white shadow transition-colors hover:bg-[#1ebe5d]"
-                                : "inline-flex items-center justify-center shape-cutcorner bg-[#2c5f2d] px-4 py-2 text-xs font-bold text-[#faf6ec] shadow transition-colors hover:bg-[#1a3d1a]"
-                            }
-                          >
-                            Book
-                          </a>
-                        </div>
+                        {/* Label — top */}
+                        <p
+                          className={
+                            rate.highlight
+                              ? "relative z-10 mt-3 text-[10px] sm:text-xs font-semibold uppercase tracking-wide text-[#cfe2a3]"
+                              : "relative z-10 mt-3 text-[10px] sm:text-xs font-semibold uppercase tracking-wide text-[#6b6650]"
+                          }
+                        >
+                          {rate.label}
+                        </p>
+
+                        {/* Price — center, big */}
+                        <p
+                          className={
+                            rate.highlight
+                              ? "relative z-10 font-serif text-base sm:text-xl font-bold text-[#f5b800]"
+                              : "relative z-10 font-serif text-base sm:text-xl font-bold text-[#2c5f2d]"
+                          }
+                        >
+                          {rate.price}
+                        </p>
+
+                        {/* Book button — bottom */}
+                        <a
+                          href={WHATSAPP_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={
+                            rate.highlight
+                              ? "relative z-10 mt-1 inline-flex items-center justify-center shape-cutcorner bg-[#25D366] px-3 py-1.5 text-[10px] font-bold text-white shadow transition-colors hover:bg-[#1ebe5d]"
+                              : "relative z-10 mt-1 inline-flex items-center justify-center shape-cutcorner bg-[#2c5f2d] px-3 py-1.5 text-[10px] font-bold text-[#faf6ec] shadow transition-colors hover:bg-[#1a3d1a]"
+                          }
+                        >
+                          Book
+                        </a>
                       </motion.div>
                     ))}
                   </div>
