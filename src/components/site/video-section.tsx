@@ -61,10 +61,23 @@ export function VideoSection() {
               loading="lazy"
               referrerPolicy="strict-origin-when-cross-origin"
             />
+
+            {/* Center blinking play button overlay — click to play */}
+            <a
+              href="https://www.youtube.com/watch?v=5Y4KUZhoZPY"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Play video"
+              className="group absolute inset-0 flex items-center justify-center"
+            >
+              <span className="blink-pulse inline-flex h-20 w-20 sm:h-24 sm:w-24 items-center justify-center rounded-full bg-[#f5b800] text-[#1a3d1a] shadow-2xl ring-4 ring-white/30 transition-transform duration-300 group-hover:scale-110">
+                <Play className="h-9 w-9 sm:h-11 sm:w-11 fill-current" />
+              </span>
+            </a>
           </div>
 
-          {/* Play button badge — decorative, top-left corner */}
-          <div className="absolute -top-4 -left-4 hidden sm:flex h-12 w-12 items-center justify-center rounded-full bg-[#f5b800] text-[#1a3d1a] shadow-xl">
+          {/* Play button badge — decorative, top-left corner (blinking) */}
+          <div className="blink-pulse absolute -top-4 -left-4 hidden sm:flex h-12 w-12 items-center justify-center rounded-full bg-[#f5b800] text-[#1a3d1a] shadow-xl">
             <Play className="h-5 w-5 fill-current" />
           </div>
         </motion.div>

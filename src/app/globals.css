@@ -4,7 +4,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /* Force Tailwind to include these custom classes (used dynamically in components) */
-@source inline("word-shine word-shine-gold word-shine-darkyellow word-shine-orange word-darkwave word-float heading-shine logo-shine logo-shine-sweep shape-arch shape-hex shape-blob shape-leaf shape-cutcorner");
+@source inline("word-shine word-shine-gold word-shine-darkyellow word-shine-orange word-darkwave word-float heading-shine logo-shine logo-shine-sweep shape-arch shape-hex shape-blob shape-leaf shape-cutcorner blink-pulse");
 
 @theme inline {
   --color-background: var(--background);
@@ -394,6 +394,11 @@
       0 var(--cc)
     );
   }
+  /* Blinking pulse — for the video play button (continuous blink + scale + glow) */
+  .blink-pulse {
+    animation: blink-pulse 1.5s ease-in-out infinite;
+    will-change: transform, opacity, box-shadow;
+  }
 }
 
 @keyframes logo-shine-sweep {
@@ -443,6 +448,20 @@
   }
   100% {
     transform: translateY(0);
+  }
+}
+
+/* Blinking pulse — for the video play button */
+@keyframes blink-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(245, 184, 0, 0.7);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.12);
+    box-shadow: 0 0 0 16px rgba(245, 184, 0, 0);
   }
 }
 
