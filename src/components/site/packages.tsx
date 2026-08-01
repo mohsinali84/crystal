@@ -119,8 +119,8 @@ export function Packages() {
             </h3>
           </div>
 
-          {/* Variety-shape square boxes grid */}
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+          {/* Small colorful square boxes grid — each card a different vibrant color */}
+          <div className="grid grid-cols-3 gap-3 sm:grid-cols-5 lg:grid-cols-5">
             {FACILITIES.map((f, i) => {
               const Icon = f.icon;
               // Cycle through variety of shapes
@@ -137,27 +137,46 @@ export function Packages() {
                 "rounded-full",
               ];
               const shapeClass = shapes[i % shapes.length];
+              // Cycle through variety of vibrant colors (bg + accent)
+              const colors = [
+                { bg: "bg-[#2c5f2d]", text: "text-[#faf6ec]", icon: "text-[#f5b800]", hover: "hover:bg-[#1a3d1a]" },
+                { bg: "bg-[#f5b800]", text: "text-[#1a3d1a]", icon: "text-[#1a3d1a]", hover: "hover:bg-[#e0a800]" },
+                { bg: "bg-[#97bc62]", text: "text-[#1a3d1a]", icon: "text-[#1a3d1a]", hover: "hover:bg-[#7fa84a]" },
+                { bg: "bg-[#1a3d1a]", text: "text-[#faf6ec]", icon: "text-[#f5b800]", hover: "hover:bg-[#0f2410]" },
+                { bg: "bg-[#d97706]", text: "text-[#faf6ec]", icon: "text-[#fff3b0]", hover: "hover:bg-[#b8650a]" },
+                { bg: "bg-[#0f766e]", text: "text-[#faf6ec]", icon: "text-[#ffe066]", hover: "hover:bg-[#095c55]" },
+                { bg: "bg-[#b45309]", text: "text-[#faf6ec]", icon: "text-[#ffe066]", hover: "hover:bg-[#8f4207]" },
+                { bg: "bg-[#65a30d]", text: "text-[#faf6ec]", icon: "text-[#fff3b0]", hover: "hover:bg-[#4d7d0a]" },
+                { bg: "bg-[#ca8a04]", text: "text-[#1a3d1a]", icon: "text-[#1a3d1a]", hover: "hover:bg-[#a6710a]" },
+                { bg: "bg-[#166534]", text: "text-[#faf6ec]", icon: "text-[#f5b800]", hover: "hover:bg-[#0e4924]" },
+              ];
+              const color = colors[i % colors.length];
               return (
                 <motion.div
                   key={f.text}
-                  initial={{ opacity: 0, scale: 0.9 }}
+                  initial={{ opacity: 0, scale: 0.85 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true, margin: "-40px" }}
                   transition={{ delay: (i % 5) * 0.06, duration: 0.5 }}
-                  className={`group relative flex aspect-square flex-col items-center justify-center gap-2 overflow-hidden ${shapeClass} border border-[#e0d6bc] bg-[#fdfaf2] p-3 text-center shadow-sm transition-all duration-300 hover:shadow-md hover:border-[#f5b800]/60 hover:-translate-y-1`}
+                  className={`group relative flex aspect-square flex-col items-center justify-center gap-1.5 overflow-hidden ${shapeClass} ${color.bg} ${color.hover} ${color.text} p-2.5 text-center shadow-md transition-all duration-300 hover:shadow-xl hover:-translate-y-1`}
                 >
                   {/* Large faded number in background */}
-                  <span className="pointer-events-none absolute right-1 top-0 font-serif text-2xl font-bold text-[#2c5f2d]/5 transition-colors duration-300 group-hover:text-[#f5b800]/15">
+                  <span className={`pointer-events-none absolute right-1 top-0 font-serif text-xl font-bold opacity-15`}>
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+
+                  {/* Number badge — top-left */}
+                  <span className={`absolute left-1.5 top-1.5 flex h-5 w-5 items-center justify-center shape-cutcorner bg-white/25 font-serif text-[9px] font-bold backdrop-blur-sm`}>
                     {String(i + 1).padStart(2, "0")}
                   </span>
 
                   {/* Icon — center */}
-                  <span className="relative z-10 inline-flex h-10 w-10 items-center justify-center shape-cutcorner bg-[#2c5f2d]/10 text-[#2c5f2d] transition-colors duration-300 group-hover:bg-[#f5b800] group-hover:text-[#1a3d1a]">
-                    <Icon className="h-5 w-5" />
+                  <span className={`relative z-10 inline-flex h-8 w-8 items-center justify-center shape-cutcorner bg-white/20 ${color.icon} backdrop-blur-sm transition-colors duration-300 group-hover:bg-white group-hover:text-[#1a3d1a]`}>
+                    <Icon className="h-4 w-4" />
                   </span>
 
                   {/* Text — bottom */}
-                  <p className="relative z-10 text-[11px] sm:text-xs text-[#3a4226] leading-snug font-medium">
+                  <p className={`relative z-10 text-[10px] leading-tight font-semibold`}>
                     {f.text}
                   </p>
                 </motion.div>
