@@ -50,8 +50,9 @@ export function Amenities() {
           </h2>
         </div>
 
-        {/* Square box facilities grid — each card is a square with icon on top
-            and text below. Uniform squares, sharp corners. */}
+        {/* Square cut-corner facilities grid — each card is a square with
+            cut/diagonal corners (chamfered octagon-like shape), icon on top
+            and text below. */}
         <div className="mt-14 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
           {FACILITIES.map((f, i) => {
             const Icon = f.icon;
@@ -62,20 +63,20 @@ export function Amenities() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ delay: (i % 5) * 0.06, duration: 0.5 }}
-                className="group relative flex aspect-square flex-col items-center justify-center gap-3 overflow-hidden rounded-none border border-[#e0d6bc] bg-[#fdfaf2] p-4 text-center shadow-sm transition-all duration-300 hover:shadow-md hover:border-[#f5b800]/60 hover:-translate-y-1"
+                className="group relative flex aspect-square flex-col items-center justify-center gap-3 overflow-hidden shape-cutcorner border border-[#e0d6bc] bg-[#fdfaf2] p-4 text-center shadow-sm transition-all duration-300 hover:shadow-md hover:border-[#f5b800]/60 hover:-translate-y-1"
               >
                 {/* Large faded number in the background */}
                 <span className="pointer-events-none absolute right-1 top-0 font-serif text-3xl font-bold text-[#2c5f2d]/5 transition-colors duration-300 group-hover:text-[#f5b800]/15">
                   {String(i + 1).padStart(2, "0")}
                 </span>
 
-                {/* Number badge — top-left corner */}
-                <div className="absolute left-2 top-2 flex h-6 w-6 items-center justify-center rounded-none bg-[#1a3d1a] font-serif text-[10px] font-bold text-[#f5b800] shadow-sm transition-colors duration-300 group-hover:bg-[#f5b800] group-hover:text-[#1a3d1a]">
+                {/* Number badge — top-left corner (cut-corner shape) */}
+                <div className="absolute left-2 top-2 flex h-6 w-6 items-center justify-center shape-cutcorner bg-[#1a3d1a] font-serif text-[10px] font-bold text-[#f5b800] shadow-sm transition-colors duration-300 group-hover:bg-[#f5b800] group-hover:text-[#1a3d1a]">
                   {String(i + 1).padStart(2, "0")}
                 </div>
 
-                {/* Icon — center */}
-                <span className="relative z-10 inline-flex h-12 w-12 items-center justify-center rounded-none bg-[#2c5f2d]/10 text-[#2c5f2d] transition-colors duration-300 group-hover:bg-[#f5b800] group-hover:text-[#1a3d1a]">
+                {/* Icon — center (cut-corner shape) */}
+                <span className="relative z-10 inline-flex h-12 w-12 items-center justify-center shape-cutcorner bg-[#2c5f2d]/10 text-[#2c5f2d] transition-colors duration-300 group-hover:bg-[#f5b800] group-hover:text-[#1a3d1a]">
                   <Icon className="h-6 w-6" />
                 </span>
 
