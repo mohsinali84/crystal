@@ -9,6 +9,7 @@ import { Packages } from "@/components/site/packages";
 import { Contact } from "@/components/site/contact";
 import { SiteFooter } from "@/components/site/site-footer";
 import { FloatingWhatsApp } from "@/components/site/floating-whatsapp";
+import { AIAssistant } from "@/components/site/ai-assistant";
 
 export default function Home() {
   return (
@@ -26,6 +27,7 @@ export default function Home() {
       </main>
       <SiteFooter />
       <FloatingWhatsApp />
+      <AIAssistant />
     </div>
   );
 }

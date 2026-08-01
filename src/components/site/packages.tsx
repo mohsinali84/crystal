@@ -86,7 +86,7 @@ export function Packages() {
 
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#1a3d1a] leading-tight mt-5">
             Your Weekend Escape Starts Here at{" "}
-            <span className="text-[#f5b800]">Crystal Farm 🌿</span>
+            <span className="text-[#f5b800]">Crystal Farm</span>
           </h2>
           <p className="mt-4 text-[#3a4226] leading-relaxed text-sm sm:text-base">
             Plan your vacation and unwind at Karachi&apos;s favorite family &amp;
