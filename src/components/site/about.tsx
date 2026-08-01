@@ -81,18 +81,6 @@ export function About() {
               {/* Subtle gradient overlay for depth */}
               <div className="absolute inset-0 bg-gradient-to-t from-[#1a3d1a]/45 via-transparent to-transparent" />
             </div>
-
-            {/* Floating "Est. 2018" badge — translates in from above */}
-            <motion.div
-              initial={{ opacity: 0, y: -40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ delay: 0.7, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute top-0 left-0 lg:left-auto lg:-left-3 rounded-none bg-[#2c5f2d] px-3 py-2 text-center shadow-2xl"
-            >
-              <p className="font-serif text-sm font-bold text-[#faf6ec] leading-none">Est. 2018</p>
-              <p className="text-[8px] uppercase tracking-widest text-[#cfe2a3] mt-0.5">Family-run</p>
-            </motion.div>
           </motion.div>
         </div>
       </div>
