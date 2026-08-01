@@ -105,32 +105,77 @@ export function Packages() {
           </div>
         </div>
 
-        {/* Facilities grid */}
+        {/* Facilities — vertical timeline design.
+            Each facility is a vertical row: number + icon (centered) on top,
+            text below, connected by a vertical line. */}
         <div className="mt-16">
-          <h3 className="text-center font-serif text-xl sm:text-2xl font-bold text-[#1a3d1a] mb-8">
-            Facilities You&apos;ll Love
-          </h3>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {FACILITIES.map((f, i) => {
-              const Icon = f.icon;
-              return (
-                <motion.div
-                  key={f.text}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-40px" }}
-                  transition={{ delay: (i % 3) * 0.08, duration: 0.5 }}
-                  className="group flex items-start gap-3 rounded-none border border-[#e0d6bc] bg-[#fdfaf2] p-4 shadow-sm transition-shadow hover:shadow-md"
-                >
-                  <span className="inline-flex h-9 w-9 flex-none items-center justify-center rounded-none bg-[#2c5f2d]/10 text-[#2c5f2d] transition-colors group-hover:bg-[#f5b800] group-hover:text-[#1a3d1a]">
-                    <Icon className="h-4 w-4" />
-                  </span>
-                  <p className="text-sm text-[#3a4226] leading-snug">{f.text}</p>
-                </motion.div>
-              );
-            })}
+          <div className="mx-auto max-w-2xl text-center mb-10">
+            <span className="inline-flex items-center gap-3 text-xs uppercase tracking-[0.3em] font-semibold mb-3 text-[#2c5f2d]">
+              <span className="h-px w-8 bg-[#97bc62]" />
+              Amenities
+              <span className="h-px w-8 bg-[#97bc62]" />
+            </span>
+            <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#1a3d1a]">
+              Facilities You&apos;ll <span className="text-[#f5b800]">Love</span>
+            </h3>
           </div>
-          <p className="mt-6 text-center font-serif text-lg italic text-[#2c5f2d]">
+
+          {/* Vertical timeline list */}
+          <div className="relative mx-auto max-w-3xl">
+            {/* Vertical connecting line */}
+            <div className="absolute left-6 sm:left-1/2 top-0 bottom-0 w-px -translate-x-1/2 bg-gradient-to-b from-[#97bc62]/40 via-[#f5b800]/40 to-[#97bc62]/40" />
+
+            <div className="space-y-5">
+              {FACILITIES.map((f, i) => {
+                const Icon = f.icon;
+                const isLeft = i % 2 === 0;
+                return (
+                  <motion.div
+                    key={f.text}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-40px" }}
+                    transition={{ delay: i * 0.06, duration: 0.5 }}
+                    className={`relative flex items-center gap-4 ${
+                      isLeft ? "sm:flex-row" : "sm:flex-row-reverse"
+                    }`}
+                  >
+                    {/* Number node on the timeline */}
+                    <div className="relative z-10 flex-none">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-none bg-[#1a3d1a] text-[#f5b800] font-serif text-sm font-bold shadow-md ring-4 ring-[#faf6ec]">
+                        {String(i + 1).padStart(2, "0")}
+                      </div>
+                    </div>
+
+                    {/* Content card */}
+                    <div
+                      className={`flex-1 group rounded-none border border-[#e0d6bc] bg-[#fdfaf2] p-4 shadow-sm transition-all duration-300 hover:shadow-md hover:border-[#f5b800]/60 ${
+                        isLeft ? "sm:text-right" : "sm:text-left"
+                      }`}
+                    >
+                      <div
+                        className={`flex items-center gap-3 ${
+                          isLeft ? "sm:flex-row-reverse" : "flex-row"
+                        }`}
+                      >
+                        <span className="inline-flex h-10 w-10 flex-none items-center justify-center rounded-none bg-[#2c5f2d]/10 text-[#2c5f2d] transition-colors group-hover:bg-[#f5b800] group-hover:text-[#1a3d1a]">
+                          <Icon className="h-5 w-5" />
+                        </span>
+                        <p className="text-sm text-[#3a4226] leading-snug font-medium">
+                          {f.text}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Spacer for the other half on desktop */}
+                    <div className="hidden sm:block sm:flex-1" />
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+
+          <p className="mt-10 text-center font-serif text-lg italic text-[#2c5f2d]">
             And endless fun all day long 🤩
           </p>
         </div>
