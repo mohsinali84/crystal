@@ -59,15 +59,15 @@ export function Hero() {
   }, [index, go]);
 
   // Heading — two centered lines.
-  // Line 1: "Escape to Nature," (white shine)
-  // Line 2: "Discover Crystal Farm House" — "Crystal Farm House" in dark yellow
+  // Line 1: "Escape to Nature," (white)
+  // Line 2: "Discover Crystal Farm House" (yellow)
   const line1Words = [
     { text: "Escape" },
     { text: "to" },
     { text: "Nature," },
   ];
   const line2Words = [
-    { text: "Discover" },
+    { text: "Discover", highlight: true },
     { text: "Crystal", highlight: true },
     { text: "Farm", highlight: true },
     { text: "House", highlight: true },
@@ -276,7 +276,8 @@ function FloodLine({
         // Wave shine: stagger the shine delay per word so the shimmer
         // travels across words like a continuous wave.
         const shineDelay = (wi * 0.35).toFixed(2);
-        const shineClass = word.highlight ? "word-darkwave" : "word-darkwave";
+        // Line 1 (no highlight) = white; Line 2 (highlight) = yellow
+        const shineClass = word.highlight ? "word-shine-darkyellow" : "word-shine";
         return (
           <span
             key={`${word.text}-${wi}`}
