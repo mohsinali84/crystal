@@ -34,30 +34,29 @@ const FACILITIES = [
   { icon: ShieldCheck, text: "Safe, secure & family-friendly environment" },
 ];
 
-const RATE_CARDS = [
+// Each rate is a separate square box. Grouped by slot for clear sectioning.
+const RATE_GROUPS = [
   {
     slot: "10 Hour Slot",
     icon: Clock,
     tagline: "Check-in: 8 AM / 6 PM · Check-out: 8 PM / 6 AM",
-    highlight: false,
-    rows: [
-      { label: "Weekday Morning", price: "Rs. 40,000" },
-      { label: "Weekday Night", price: "Rs. 50,000" },
-      { label: "Weekend Morning", price: "Rs. 55,000" },
-      { label: "Weekend Night", price: "Rs. 65,000" },
-    ],
     note: "Same rates for Public Holidays",
+    rates: [
+      { label: "Weekday Morning", price: "Rs. 40,000", highlight: false },
+      { label: "Weekday Night", price: "Rs. 50,000", highlight: false },
+      { label: "Weekend Morning", price: "Rs. 55,000", highlight: false },
+      { label: "Weekend Night", price: "Rs. 65,000", highlight: false },
+    ],
   },
   {
     slot: "22 Hour Slot",
     icon: CalendarDays,
     tagline: "Full day & night experience",
-    highlight: true,
-    rows: [
-      { label: "Weekday", price: "Rs. 100,000" },
-      { label: "Weekend", price: "Rs. 120,000" },
-    ],
     note: "Security Deposit: Rs. 10,000 refundable on entry",
+    rates: [
+      { label: "Weekday", price: "Rs. 100,000", highlight: true },
+      { label: "Weekend", price: "Rs. 120,000", highlight: true },
+    ],
   },
 ];
 
@@ -180,7 +179,8 @@ export function Packages() {
           </p>
         </div>
 
-        {/* Rates */}
+        {/* Rates — each rate is a separate SQUARE BOX.
+            Grouped by slot (10 Hour / 22 Hour) with a header for each group. */}
         <div className="mt-20">
           <div className="mx-auto max-w-2xl text-center mb-10">
             <span className="inline-flex items-center gap-3 text-xs uppercase tracking-[0.3em] font-semibold mb-3 text-[#2c5f2d]">
@@ -193,113 +193,92 @@ export function Packages() {
             </h3>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 items-stretch">
-            {RATE_CARDS.map((card, i) => {
-              const Icon = card.icon;
+          <div className="space-y-12">
+            {RATE_GROUPS.map((group, gi) => {
+              const GroupIcon = group.icon;
               return (
-                <motion.div
-                  key={card.slot}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-60px" }}
-                  transition={{ delay: i * 0.12, duration: 0.7 }}
-                  className={
-                    card.highlight
-                      ? "relative flex flex-col rounded-none p-7 sm:p-8 shadow-2xl ring-2 ring-[#f5b800] bg-[#1a3d1a] text-[#faf6ec] lg:scale-[1.02]"
-                      : "relative flex flex-col rounded-none p-7 sm:p-8 shadow-lg ring-1 ring-[#e0d6bc] bg-[#fdfaf2] text-[#2a331f]"
-                  }
-                >
-                  {card.highlight && (
-                    <div className="absolute -top-4 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 rounded-none bg-[#f5b800] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#1a3d1a] shadow-lg">
-                      <CalendarDays className="h-3.5 w-3.5" />
-                      Full Day &amp; Night
-                    </div>
-                  )}
-
-                  <div className="flex items-center gap-3">
-                    <span
-                      className={
-                        card.highlight
-                          ? "inline-flex h-11 w-11 items-center justify-center rounded-none bg-[#f5b800] text-[#1a3d1a]"
-                          : "inline-flex h-11 w-11 items-center justify-center rounded-none bg-[#2c5f2d] text-[#faf6ec]"
-                      }
-                    >
-                      <Icon className="h-5 w-5" />
+                <div key={group.slot}>
+                  {/* Slot header */}
+                  <div className="mb-6 flex flex-col items-center text-center sm:flex-row sm:justify-center sm:gap-3">
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-none bg-[#2c5f2d] text-[#faf6ec] shadow-md">
+                      <GroupIcon className="h-5 w-5" />
                     </span>
-                    <div>
-                      <h4
-                        className={
-                          card.highlight
-                            ? "font-serif text-2xl font-bold text-[#faf6ec]"
-                            : "font-serif text-2xl font-bold text-[#1a3d1a]"
-                        }
-                      >
-                        {card.slot}
+                    <div className="mt-2 sm:mt-0">
+                      <h4 className="font-serif text-xl sm:text-2xl font-bold text-[#1a3d1a]">
+                        {group.slot}
                       </h4>
-                      <p
-                        className={
-                          card.highlight ? "text-xs text-[#cfe2a3]" : "text-xs text-[#6b6650]"
-                        }
-                      >
-                        {card.tagline}
-                      </p>
+                      <p className="text-xs text-[#6b6650]">{group.tagline}</p>
                     </div>
                   </div>
 
-                  <ul className="mt-6 space-y-3 flex-1">
-                    {card.rows.map((row) => (
-                      <li
-                        key={row.label}
-                        className="flex items-center justify-between border-b border-dashed pb-3"
-                        style={{
-                          borderColor: card.highlight
-                            ? "rgba(255,255,255,0.15)"
-                            : "rgba(224,214,188,0.8)",
-                        }}
+                  {/* Square rate boxes grid */}
+                  <div className="mx-auto grid max-w-4xl grid-cols-2 gap-4 sm:grid-cols-4">
+                    {group.rates.map((rate, ri) => (
+                      <motion.div
+                        key={rate.label}
+                        initial={{ opacity: 0, scale: 0.9 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        viewport={{ once: true, margin: "-40px" }}
+                        transition={{ delay: ri * 0.08, duration: 0.5 }}
+                        className={
+                          rate.highlight
+                            ? "group relative flex aspect-square flex-col items-center justify-center gap-2 overflow-hidden rounded-none p-4 text-center shadow-xl ring-2 ring-[#f5b800] bg-[#1a3d1a] text-[#faf6ec] transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl"
+                            : "group relative flex aspect-square flex-col items-center justify-center gap-2 overflow-hidden rounded-none border border-[#e0d6bc] bg-[#fdfaf2] p-4 text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-[#f5b800]/60"
+                        }
                       >
+                        {/* Large faded price currency in background */}
                         <span
                           className={
-                            card.highlight ? "text-sm text-[#cfe2a3]" : "text-sm text-[#3a4226]"
+                            rate.highlight
+                              ? "pointer-events-none absolute right-1 top-0 font-serif text-3xl font-bold text-[#f5b800]/10"
+                              : "pointer-events-none absolute right-1 top-0 font-serif text-3xl font-bold text-[#2c5f2d]/5"
                           }
                         >
-                          {row.label}
+                          Rs
                         </span>
-                        <span
+
+                        {/* Label — top */}
+                        <p
                           className={
-                            card.highlight
-                              ? "font-serif text-lg font-bold text-[#f5b800]"
-                              : "font-serif text-lg font-bold text-[#2c5f2d]"
+                            rate.highlight
+                              ? "relative z-10 text-xs sm:text-sm font-semibold uppercase tracking-wide text-[#cfe2a3]"
+                              : "relative z-10 text-xs sm:text-sm font-semibold uppercase tracking-wide text-[#6b6650]"
                           }
                         >
-                          {row.price}
-                        </span>
-                      </li>
+                          {rate.label}
+                        </p>
+
+                        {/* Price — center, big */}
+                        <p
+                          className={
+                            rate.highlight
+                              ? "relative z-10 font-serif text-xl sm:text-2xl font-bold text-[#f5b800]"
+                              : "relative z-10 font-serif text-xl sm:text-2xl font-bold text-[#2c5f2d]"
+                          }
+                        >
+                          {rate.price}
+                        </p>
+
+                        {/* Book button — bottom */}
+                        <a
+                          href={WHATSAPP_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={
+                            rate.highlight
+                              ? "relative z-10 mt-1 inline-flex items-center justify-center rounded-none bg-[#25D366] px-3 py-1.5 text-[10px] font-bold text-white shadow transition-colors hover:bg-[#1ebe5d]"
+                              : "relative z-10 mt-1 inline-flex items-center justify-center rounded-none bg-[#2c5f2d] px-3 py-1.5 text-[10px] font-bold text-[#faf6ec] shadow transition-colors hover:bg-[#1a3d1a]"
+                          }
+                        >
+                          Book
+                        </a>
+                      </motion.div>
                     ))}
-                  </ul>
+                  </div>
 
-                  <p
-                    className={
-                      card.highlight
-                        ? "mt-4 text-xs text-[#cfe2a3]/80"
-                        : "mt-4 text-xs text-[#6b6650]"
-                    }
-                  >
-                    {card.note}
-                  </p>
-
-                  <a
-                    href={WHATSAPP_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={
-                      card.highlight
-                        ? "mt-6 inline-flex items-center justify-center gap-2 rounded-none bg-[#25D366] px-6 py-3 text-sm font-semibold text-white shadow-lg transition-all duration-300 hover:bg-[#1ebe5d] hover:-translate-y-0.5"
-                        : "mt-6 inline-flex items-center justify-center gap-2 rounded-none bg-[#2c5f2d] px-6 py-3 text-sm font-semibold text-[#faf6ec] shadow-lg transition-all duration-300 hover:bg-[#1a3d1a] hover:-translate-y-0.5"
-                    }
-                  >
-                    Book via WhatsApp
-                  </a>
-                </motion.div>
+                  {/* Note under each group */}
+                  <p className="mt-4 text-center text-xs text-[#6b6650]">{group.note}</p>
+                </div>
               );
             })}
           </div>
