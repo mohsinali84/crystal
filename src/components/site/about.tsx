@@ -13,8 +13,8 @@ export function About() {
       <div className="pointer-events-none absolute -bottom-24 -right-24 h-72 w-72 rounded-full bg-[#f5b800]/10 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Equal 50/50 split — TEXT on LEFT, PICTURE on RIGHT. */}
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        {/* Equal 50/50 split — TEXT on LEFT, PICTURE on RIGHT. Small gap so they sit close together. */}
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-8">
           {/* Text content — LEFT column (left of the picture).
               Left-aligned, vertically centered with the picture. */}
           <motion.div
@@ -69,9 +69,9 @@ export function About() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-            className="relative flex justify-end items-center"
+            className="relative flex justify-start items-center"
           >
-            <div className="relative aspect-square w-full max-w-[400px] overflow-hidden rounded-none shadow-2xl ring-1 ring-[#e0d6bc]">
+            <div className="relative aspect-square w-full max-w-[440px] overflow-hidden rounded-none shadow-2xl ring-1 ring-[#e0d6bc]">
               { }
               <img
                 src="/images/property-aerial.jpg"
