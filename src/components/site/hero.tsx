@@ -139,16 +139,16 @@ export function Hero() {
           moments. Perfect for family getaways, celebrations, and serene retreats.
         </motion.p>
 
-        {/* CTAs — centered */}
+        {/* CTAs — stacked vertically (View Packages UP, Book via WhatsApp DOWN) */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 2.15, duration: 0.9 }}
-          className="mt-9 flex flex-wrap items-center justify-center gap-4"
+          className="mt-8 flex flex-col items-center gap-3 sm:flex-col sm:gap-3"
         >
           <a
             href="#packages"
-            className="group inline-flex items-center gap-2 rounded-full bg-[#faf6ec] px-7 py-3.5 text-sm font-semibold text-[#2c5f2d] shadow-xl shadow-black/20 transition-all duration-300 hover:bg-white hover:gap-3 hover:-translate-y-0.5"
+            className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#faf6ec] px-8 py-3.5 text-sm font-semibold text-[#2c5f2d] shadow-xl shadow-black/20 transition-all duration-300 hover:bg-white hover:gap-3 hover:-translate-y-0.5 w-full sm:w-auto"
           >
             View Packages
             <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -157,7 +157,7 @@ export function Hero() {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 rounded-full bg-[#25D366] px-7 py-3.5 text-sm font-semibold text-white shadow-xl shadow-[#25D366]/30 transition-all duration-300 hover:bg-[#1ebe5d] hover:-translate-y-0.5"
+            className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-8 py-3.5 text-sm font-semibold text-white shadow-xl shadow-[#25D366]/30 transition-all duration-300 hover:bg-[#1ebe5d] hover:-translate-y-0.5 w-full sm:w-auto"
           >
             <MessageCircle className="h-4 w-4" />
             Book via WhatsApp
@@ -169,7 +169,7 @@ export function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 2.6, duration: 0.8 }}
-          className="mt-10 flex items-center justify-center gap-2 text-xs text-white/70"
+          className="mt-8 flex items-center justify-center gap-2 text-xs text-white/70"
         >
           <MapPin className="h-4 w-4 text-[#ffe27a]" />
           Nestled among rolling green acres — far from the city, close to nature
