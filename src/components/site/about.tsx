@@ -71,7 +71,7 @@ export function About() {
             transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
             className="relative flex justify-start items-center"
           >
-            <div className="relative aspect-square w-full max-w-[440px] overflow-hidden rounded-none shadow-2xl ring-1 ring-[#e0d6bc]">
+            <div className="relative aspect-square w-full max-w-[440px] overflow-hidden rounded-none shadow-2xl ring-4 ring-[#b8860b]">
               { }
               <img
                 src="/images/property-aerial.jpg"

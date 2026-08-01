@@ -59,7 +59,7 @@ export function SiteHeader() {
             className="group flex items-center gap-3"
             aria-label="Crystal Farm House — Home"
           >
-            <div className="logo-shine relative h-12 w-12 sm:h-14 sm:w-14 overflow-hidden rounded-xl ring-2 ring-[#97bc62]/50 bg-[#fdfaf2] shadow-md transition-transform duration-500 group-hover:scale-105">
+            <div className="logo-shine relative h-12 w-12 sm:h-14 sm:w-14 overflow-hidden rounded-xl ring-2 ring-[#b8860b] bg-[#fdfaf2] shadow-md transition-transform duration-500 group-hover:scale-105">
               <img
                 src="/images/logo.png"
                 alt="Crystal Farm House logo"

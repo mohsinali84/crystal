@@ -89,7 +89,7 @@ export function Gallery() {
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ delay: (i % 4) * 0.1, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                 whileHover={{ scale: 1.05, rotate: i % 2 === 0 ? 2 : -2 }}
-                className={`group relative overflow-hidden shadow-lg ring-1 ring-[#e0d6bc] focus:outline-none focus:ring-2 focus:ring-[#2c5f2d] transition-shadow hover:shadow-2xl ${SHAPE_CLASS[shot.shape]} ${sizeClass}`}
+                className={`group relative overflow-hidden shadow-lg ring-4 ring-[#b8860b] focus:outline-none focus:ring-2 focus:ring-[#2c5f2d] transition-shadow hover:shadow-2xl ${SHAPE_CLASS[shot.shape]} ${sizeClass}`}
               >
                 { }
                 <img

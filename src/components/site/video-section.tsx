@@ -51,7 +51,7 @@ export function VideoSection() {
           <div className="absolute -inset-2 sm:-inset-3 rounded-2xl bg-gradient-to-r from-[#f5b800]/30 via-[#97bc62]/30 to-[#f5b800]/30 blur-sm" />
 
           {/* Video container — 16:9 aspect ratio, big size */}
-          <div className="relative aspect-video w-full overflow-hidden rounded-xl border-2 border-[#f5b800]/40 bg-black shadow-2xl">
+          <div className="relative aspect-video w-full overflow-hidden rounded-xl border-4 border-[#b8860b] bg-black shadow-2xl">
             <iframe
               className="absolute inset-0 h-full w-full"
               src="https://www.youtube.com/embed/5Y4KUZhoZPY?rel=0&modestbranding=1"
