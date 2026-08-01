@@ -21,7 +21,7 @@ export function About() {
       <div className="pointer-events-none absolute -bottom-24 -right-24 h-72 w-72 rounded-full bg-[#f5b800]/10 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Equal 50/50 split — PICTURE on LEFT, TEXT/STATS on RIGHT. */}
+        {/* Equal 50/50 split — PICTURE on LEFT, TEXT on RIGHT. */}
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
           {/* Image — property-aerial.jpg, SQUARE BOX, LEFT side.
               Translates in from the left on scroll. */}
@@ -69,6 +69,38 @@ export function About() {
               <span className="h-px w-8 bg-[#97bc62]" />
               About Us
             </span>
+
+            <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#1a3d1a] leading-tight mt-2">
+              A Hidden Gem in the Heart of{" "}
+              <span className="text-[#f5b800]">Nature</span>
+            </h2>
+
+            <p className="mt-5 text-[#3a4226] leading-relaxed text-sm sm:text-base">
+              Welcome to Crystal Farm House, where nature, comfort, and
+              unforgettable experiences come together. Established with a vision of
+              creating a peaceful countryside retreat, Crystal Farm House offers the
+              perfect escape from the fast-paced demands of everyday life. Whether
+              you are seeking relaxation, celebrating a special occasion, or hosting
+              a memorable event, our farmhouse provides an exceptional setting
+              surrounded by natural beauty and modern comforts.
+            </p>
+
+            <p className="mt-4 text-[#3a4226] leading-relaxed text-sm sm:text-base">
+              Nestled amidst lush green landscapes, vibrant gardens, and fresh
+              countryside air, Crystal Farm House is designed to help guests
+              reconnect with nature while enjoying premium hospitality. Every corner
+              of our property has been thoughtfully crafted to create a warm,
+              welcoming atmosphere where families, friends, and corporate groups can
+              create lasting memories.
+            </p>
+
+            <p className="mt-4 text-[#3a4226] leading-relaxed text-sm sm:text-base">
+              From intimate family gatherings to grand celebrations, our dedicated
+              team is committed to delivering outstanding service with attention to
+              every detail. We believe every guest deserves a unique and
+              personalized experience, and we strive to exceed expectations through
+              exceptional care, comfort, and professionalism.
+            </p>
 
             {/* Stats */}
             <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
