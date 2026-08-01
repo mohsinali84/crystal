@@ -4,7 +4,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /* Force Tailwind to include these custom classes (used dynamically in components) */
-@source inline("word-shine word-shine-gold word-shine-darkyellow word-shine-orange word-float heading-shine logo-shine logo-shine-sweep shape-arch shape-hex shape-blob shape-leaf");
+@source inline("word-shine word-shine-gold word-shine-darkyellow word-shine-orange word-float heading-shine logo-shine logo-shine-sweep shape-arch shape-hex shape-blob shape-leaf shape-cutcorner");
 
 @theme inline {
   --color-background: var(--background);
@@ -351,6 +351,19 @@
   /* Leaf — pointed top and bottom like a leaf */
   .shape-leaf {
     border-radius: 0 100% 0 100%;
+  }
+  /* Cut corner — all 4 corners clipped diagonally for a faceted square shape */
+  .shape-cutcorner {
+    clip-path: polygon(
+      14px 0,
+      calc(100% - 14px) 0,
+      100% 14px,
+      100% calc(100% - 14px),
+      calc(100% - 14px) 100%,
+      14px 100%,
+      0 calc(100% - 14px),
+      0 14px
+    );
   }
 }
 

@@ -222,8 +222,8 @@ export function Packages() {
                         transition={{ delay: ri * 0.08, duration: 0.5 }}
                         className={
                           rate.highlight
-                            ? "group relative flex items-center justify-between gap-4 overflow-hidden rounded-none px-5 py-4 shadow-xl ring-2 ring-[#f5b800] bg-[#1a3d1a] text-[#faf6ec] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-2xl"
-                            : "group relative flex items-center justify-between gap-4 overflow-hidden rounded-none border border-[#e0d6bc] bg-[#fdfaf2] px-5 py-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md hover:border-[#f5b800]/60"
+                            ? "group relative flex items-center justify-between gap-4 overflow-hidden shape-cutcorner px-5 py-4 shadow-xl ring-2 ring-[#f5b800] bg-[#1a3d1a] text-[#faf6ec] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-2xl"
+                            : "group relative flex items-center justify-between gap-4 overflow-hidden shape-cutcorner border border-[#e0d6bc] bg-[#fdfaf2] px-5 py-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md hover:border-[#f5b800]/60"
                         }
                       >
                         {/* Large faded price currency in background */}
@@ -276,8 +276,8 @@ export function Packages() {
                             rel="noopener noreferrer"
                             className={
                               rate.highlight
-                                ? "inline-flex items-center justify-center rounded-none bg-[#25D366] px-4 py-2 text-xs font-bold text-white shadow transition-colors hover:bg-[#1ebe5d]"
-                                : "inline-flex items-center justify-center rounded-none bg-[#2c5f2d] px-4 py-2 text-xs font-bold text-[#faf6ec] shadow transition-colors hover:bg-[#1a3d1a]"
+                                ? "inline-flex items-center justify-center shape-cutcorner bg-[#25D366] px-4 py-2 text-xs font-bold text-white shadow transition-colors hover:bg-[#1ebe5d]"
+                                : "inline-flex items-center justify-center shape-cutcorner bg-[#2c5f2d] px-4 py-2 text-xs font-bold text-[#faf6ec] shadow transition-colors hover:bg-[#1a3d1a]"
                             }
                           >
                             Book
