@@ -71,9 +71,14 @@ export function SiteFooter() {
             <ul className="mt-4 space-y-3 text-sm">
               <li className="flex items-start gap-3">
                 <MapPin className="h-4 w-4 mt-0.5 text-[#97bc62] flex-none" />
-                <span className="text-[#cfe2a3]/80">
-                  Crystal Farm House, Green Valley Road, Near Hill Lake, India
-                </span>
+                <a
+                  href="https://www.google.com/maps/place/Karachi,+Pakistan/@24.86175,67.001607,18z/data=!4m15!1m8!3m7!1s0x3eb33e06651d4bbf:0x9cf92f44555a0c23!2sKarachi,+Pakistan!3b1!8m2!3d24.8607343!4d67.0011364!16zL20vMDRjam4!3m5!1s0x3eb33e06651d4bbf:0x9cf92f44555a0c23!8m2!3d24.8607343!4d67.0011364!16zL20vMDRjam4?hl=en-US&entry=ttu&g_ep=EgoyMDI2MDcyOS4wIKXMDSoASAFQAw%3D%3D"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#cfe2a3]/80 hover:text-[#97bc62] transition-colors"
+                >
+                  Crystal Farm, Gadap Town, Karachi, Pakistan
+                </a>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="h-4 w-4 text-[#97bc62] flex-none" />

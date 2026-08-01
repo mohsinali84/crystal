@@ -6,11 +6,16 @@ import { MapPin, Phone, Mail, Clock, MessageCircle, Instagram, Facebook } from "
 const WHATSAPP_URL =
   "https://wa.me/919999999999?text=Hello%20Crystal%20Farm%20House%2C%20I%27d%20like%20to%20enquire%20about%20availability";
 
+// Google Maps link for Karachi, Pakistan (Crystal Farm location)
+const MAPS_URL =
+  "https://www.google.com/maps/place/Karachi,+Pakistan/@24.86175,67.001607,18z/data=!4m15!1m8!3m7!1s0x3eb33e06651d4bbf:0x9cf92f44555a0c23!2sKarachi,+Pakistan!3b1!8m2!3d24.8607343!4d67.0011364!16zL20vMDRjam4!3m5!1s0x3eb33e06651d4bbf:0x9cf92f44555a0c23!8m2!3d24.8607343!4d67.0011364!16zL20vMDRjam4?hl=en-US&entry=ttu&g_ep=EgoyMDI2MDcyOS4wIKXMDSoASAFQAw%3D%3D";
+
 const CONTACT_INFO = [
   {
     icon: MapPin,
     label: "Location",
-    value: "Crystal Farm House, Green Valley Road, Near Hill Lake, India",
+    value: "Crystal Farm, Gadap Town, Karachi, Pakistan",
+    href: MAPS_URL,
   },
   {
     icon: Phone,
@@ -90,7 +95,12 @@ export function Contact() {
                     transition={{ delay: 0.1 + i * 0.08, duration: 0.6 }}
                   >
                     {item.href ? (
-                      <a href={item.href} className="block hover:opacity-80 transition-opacity">
+                      <a
+                        href={item.href}
+                        target={item.href.startsWith("http") ? "_blank" : undefined}
+                        rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                        className="block hover:opacity-80 transition-opacity"
+                      >
                         {content}
                       </a>
                     ) : (
@@ -112,6 +122,15 @@ export function Contact() {
                 Chat on WhatsApp
               </a>
               <a
+                href={MAPS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#f5b800] px-6 py-3 text-sm font-semibold text-[#1a3d1a] shadow-lg shadow-[#f5b800]/30 transition-all duration-300 hover:bg-[#e0a800] hover:-translate-y-0.5"
+              >
+                <MapPin className="h-4 w-4" />
+                View on Google Maps
+              </a>
+              <a
                 href="https://instagram.com"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -130,6 +149,26 @@ export function Contact() {
                 <Facebook className="h-5 w-5" />
               </a>
             </div>
+
+            {/* Embedded Google Map */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.4, duration: 0.7 }}
+              className="mt-8 overflow-hidden rounded-2xl border-2 border-white/15 shadow-xl"
+            >
+              <iframe
+                title="Crystal Farm House location on Google Maps"
+                src="https://www.google.com/maps?q=Karachi,Pakistan&hl=en&z=12&output=embed"
+                width="100%"
+                height="260"
+                style={{ border: 0 }}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+            </motion.div>
           </motion.div>
 
           {/* Right: enquiry form */}

@@ -276,7 +276,7 @@ function FloodLine({
         // Wave shine: stagger the shine delay per word so the shimmer
         // travels across words like a continuous wave.
         const shineDelay = (wi * 0.35).toFixed(2);
-        const shineClass = word.highlight ? "word-shine-darkyellow" : "word-shine";
+        const shineClass = word.highlight ? "word-darkwave" : "word-darkwave";
         return (
           <span
             key={`${word.text}-${wi}`}
