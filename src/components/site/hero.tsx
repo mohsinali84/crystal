@@ -294,7 +294,7 @@ function FloodLine({
               className={`${shineClass} inline-block word-float`}
               style={{
                 animationDelay: `${shineDelay}s, ${floatDelay}s`,
-                animationDuration: `2.5s, ${floatDuration}s`,
+                animationDuration: `2s, ${floatDuration}s`,
               } as CSSProperties}
             >
               {word.text}
