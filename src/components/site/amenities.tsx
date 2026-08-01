@@ -50,37 +50,37 @@ export function Amenities() {
           </h2>
         </div>
 
-        {/* Numbered facilities grid — 2 columns on desktop, sharp-cornered cards
-            with a big number badge, icon, and text. */}
-        <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {/* Square box facilities grid — each card is a square with icon on top
+            and text below. Uniform squares, sharp corners. */}
+        <div className="mt-14 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
           {FACILITIES.map((f, i) => {
             const Icon = f.icon;
             return (
               <motion.div
                 key={f.text}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true, margin: "-40px" }}
-                transition={{ delay: (i % 2) * 0.08, duration: 0.5 }}
-                className="group relative flex items-center gap-4 overflow-hidden rounded-none border border-[#e0d6bc] bg-[#fdfaf2] p-5 shadow-sm transition-all duration-300 hover:shadow-md hover:border-[#f5b800]/60"
+                transition={{ delay: (i % 5) * 0.06, duration: 0.5 }}
+                className="group relative flex aspect-square flex-col items-center justify-center gap-3 overflow-hidden rounded-none border border-[#e0d6bc] bg-[#fdfaf2] p-4 text-center shadow-sm transition-all duration-300 hover:shadow-md hover:border-[#f5b800]/60 hover:-translate-y-1"
               >
                 {/* Large faded number in the background */}
-                <span className="pointer-events-none absolute right-2 top-0 font-serif text-4xl font-bold text-[#2c5f2d]/5 transition-colors duration-300 group-hover:text-[#f5b800]/15">
+                <span className="pointer-events-none absolute right-1 top-0 font-serif text-3xl font-bold text-[#2c5f2d]/5 transition-colors duration-300 group-hover:text-[#f5b800]/15">
                   {String(i + 1).padStart(2, "0")}
                 </span>
 
-                {/* Number badge */}
-                <div className="relative z-10 flex h-12 w-12 flex-none items-center justify-center rounded-none bg-[#1a3d1a] font-serif text-base font-bold text-[#f5b800] shadow-md transition-colors duration-300 group-hover:bg-[#f5b800] group-hover:text-[#1a3d1a]">
+                {/* Number badge — top-left corner */}
+                <div className="absolute left-2 top-2 flex h-6 w-6 items-center justify-center rounded-none bg-[#1a3d1a] font-serif text-[10px] font-bold text-[#f5b800] shadow-sm transition-colors duration-300 group-hover:bg-[#f5b800] group-hover:text-[#1a3d1a]">
                   {String(i + 1).padStart(2, "0")}
                 </div>
 
-                {/* Icon */}
-                <span className="inline-flex h-10 w-10 flex-none items-center justify-center rounded-none bg-[#2c5f2d]/10 text-[#2c5f2d] transition-colors duration-300 group-hover:bg-[#2c5f2d] group-hover:text-[#faf6ec]">
-                  <Icon className="h-5 w-5" />
+                {/* Icon — center */}
+                <span className="relative z-10 inline-flex h-12 w-12 items-center justify-center rounded-none bg-[#2c5f2d]/10 text-[#2c5f2d] transition-colors duration-300 group-hover:bg-[#f5b800] group-hover:text-[#1a3d1a]">
+                  <Icon className="h-6 w-6" />
                 </span>
 
-                {/* Text — right padding to avoid overlapping the background number */}
-                <p className="relative z-10 pr-10 text-sm sm:text-base text-[#3a4226] leading-snug font-medium">
+                {/* Text — bottom */}
+                <p className="relative z-10 text-xs sm:text-sm text-[#3a4226] leading-snug font-medium">
                   {f.text}
                 </p>
               </motion.div>
