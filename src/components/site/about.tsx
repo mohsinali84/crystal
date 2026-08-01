@@ -1,14 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Sprout, Heart, Award, Users } from "lucide-react";
-
-const STATS = [
-  { value: "5★", label: "Guest rating", icon: Award },
-  { value: "500+", label: "Happy guests", icon: Users },
-  { value: "3 acres", label: "of greenery", icon: Sprout },
-  { value: "100%", label: "Private estate", icon: Heart },
-];
 
 export function About() {
   return (
@@ -68,29 +60,6 @@ export function About() {
               personalized experience, and we strive to exceed expectations through
               exceptional care, comfort, and professionalism.
             </p>
-
-            {/* Stats */}
-            <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {STATS.map((s, i) => {
-                const Icon = s.icon;
-                return (
-                  <motion.div
-                    key={s.label}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.4 + 0.1 * i, duration: 0.6 }}
-                    className="rounded-2xl border border-[#e0d6bc] bg-[#fdfaf2] p-3 text-center shadow-sm hover:shadow-md transition-shadow"
-                  >
-                    <Icon className="mx-auto h-4 w-4 text-[#f5b800]" />
-                    <p className="mt-1.5 font-serif text-base font-bold text-[#2c5f2d]">
-                      {s.value}
-                    </p>
-                    <p className="text-[11px] text-[#6b6650] mt-0.5">{s.label}</p>
-                  </motion.div>
-                );
-              })}
-            </div>
           </motion.div>
 
           {/* Image — property-aerial.jpg, SQUARE BOX, RIGHT side.
